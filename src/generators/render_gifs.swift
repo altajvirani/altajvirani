@@ -757,46 +757,117 @@ func renderCoderDeskGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
 }
 
 // =========================================================================
-// 4. CONTRIBUTION SNAKE GIF
+// 4. ENGINEERING FIELD NOTES GIF
 // =========================================================================
-func renderSnakeGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
-    let snakeCfg = config["snake"] as? [String: Any] ?? [:]
-    let leftTitle = snakeCfg["title"] as? String ?? "// contribution-snake.exe"
-    let rightSub = snakeCfg["subtitle"] as? String ?? "commit · push · repeat"
+func drawNoteIcon(_ ctx: CGContext, kind: String, cx: CGFloat, cy: CGFloat, col: UInt32, phase: Double) {
+    let pulse = CGFloat(0.5 + 0.5 * sin(phase * 2.0 * Double.pi))
+    ctx.setFillColor(color(col, alpha: 0.10 + 0.05 * pulse))
+    ctx.fillEllipse(in: CGRect(x: cx - 38, y: cy - 38, width: 76, height: 76))
+    ctx.setStrokeColor(color(col, alpha: 0.35 + 0.20 * pulse))
+    ctx.setLineWidth(1.5)
+    ctx.strokeEllipse(in: CGRect(x: cx - 38, y: cy - 38, width: 76, height: 76))
 
-    let W = 1200, H = 176
-    let cols = 44, rows = 5
-    let cell: CGFloat = 18
-    let gap: CGFloat = 6
-    let step = cell + gap
-    let startX: CGFloat = (CGFloat(W) - CGFloat(cols) * step + gap) / 2.0
-    let startY: CGFloat = 44
+    ctx.saveGState()
+    ctx.setStrokeColor(color(col))
+    ctx.setFillColor(color(col))
+    ctx.setLineWidth(2.6)
+    ctx.setLineCap(.round)
+    ctx.setLineJoin(.round)
 
-    var path: [(Int, Int)] = []
-    for r in 0..<rows {
-        if r % 2 == 0 { for c in 0..<cols { path.append((c, r)) } }
-        else { for c in stride(from: cols - 1, through: 0, by: -1) { path.append((c, r)) } }
-    }
-    let totalCells = path.count
-    let greens: [UInt32] = t.snakeGreens
-    var cellLevel = [[Int]](repeating: [Int](repeating: 0, count: cols), count: rows)
-    for r in 0..<rows {
-        for c in 0..<cols {
-            let h = (c * 37 + r * 73 + (c ^ r) * 19) % 10
-            if h < 2 { cellLevel[r][c] = 1 }
-            else if h < 5 { cellLevel[r][c] = 2 }
-            else if h < 8 { cellLevel[r][c] = 3 }
-            else { cellLevel[r][c] = 4 }
+    if kind == "gauge" {
+        ctx.addArc(center: CGPoint(x: cx, y: cy + 6), radius: 18, startAngle: CGFloat.pi * 1.05, endAngle: CGFloat.pi * 1.95, clockwise: false)
+        ctx.strokePath()
+        ctx.move(to: CGPoint(x: cx, y: cy + 6))
+        ctx.addLine(to: CGPoint(x: cx + 10, y: cy - 8))
+        ctx.strokePath()
+        ctx.fillEllipse(in: CGRect(x: cx - 3.5, y: cy + 2.5, width: 7, height: 7))
+    } else if kind == "shield" {
+        ctx.beginPath()
+        ctx.move(to: CGPoint(x: cx, y: cy - 18))
+        ctx.addLine(to: CGPoint(x: cx + 15, y: cy - 12))
+        ctx.addLine(to: CGPoint(x: cx + 15, y: cy + 1))
+        ctx.addQuadCurve(to: CGPoint(x: cx, y: cy + 19), control: CGPoint(x: cx + 13, y: cy + 13))
+        ctx.addQuadCurve(to: CGPoint(x: cx - 15, y: cy + 1), control: CGPoint(x: cx - 13, y: cy + 13))
+        ctx.addLine(to: CGPoint(x: cx - 15, y: cy - 12))
+        ctx.closePath()
+        ctx.strokePath()
+        ctx.beginPath()
+        ctx.move(to: CGPoint(x: cx - 6, y: cy + 1))
+        ctx.addLine(to: CGPoint(x: cx - 1, y: cy + 6))
+        ctx.addLine(to: CGPoint(x: cx + 7, y: cy - 5))
+        ctx.strokePath()
+    } else if kind == "layers" {
+        let drawDiamond: (CGFloat) -> Void = { dy in
+            ctx.beginPath()
+            ctx.move(to: CGPoint(x: cx, y: cy + dy - 7))
+            ctx.addLine(to: CGPoint(x: cx + 17, y: cy + dy))
+            ctx.addLine(to: CGPoint(x: cx, y: cy + dy + 7))
+            ctx.addLine(to: CGPoint(x: cx - 17, y: cy + dy))
+            ctx.closePath()
+            ctx.strokePath()
         }
+        drawDiamond(-8)
+        ctx.move(to: CGPoint(x: cx - 17, y: cy + 2)); ctx.addLine(to: CGPoint(x: cx, y: cy + 9)); ctx.addLine(to: CGPoint(x: cx + 17, y: cy + 2)); ctx.strokePath()
+        ctx.move(to: CGPoint(x: cx - 17, y: cy + 10)); ctx.addLine(to: CGPoint(x: cx, y: cy + 17)); ctx.addLine(to: CGPoint(x: cx + 17, y: cy + 10)); ctx.strokePath()
+    } else {
+        ctx.strokeEllipse(in: CGRect(x: cx - 17, y: cy - 17, width: 34, height: 34))
+        ctx.beginPath()
+        ctx.move(to: CGPoint(x: cx - 7, y: cy + 7))
+        ctx.addLine(to: CGPoint(x: cx - 2, y: cy - 2))
+        ctx.addLine(to: CGPoint(x: cx + 7, y: cy - 7))
+        ctx.addLine(to: CGPoint(x: cx + 2, y: cy + 2))
+        ctx.closePath()
+        ctx.strokePath()
+    }
+    ctx.restoreGState()
+}
+
+func renderEngineeringNotesGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
+    let notesCfg = config["engineeringNotes"] as? [String: Any] ?? [:]
+    let leftTitle = notesCfg["headerLabel"] as? String ?? "// field-notes.log"
+    let rightLabel = notesCfg["headerRight"] as? String ?? "lessons from building"
+    let rawItems = notesCfg["items"] as? [[String: Any]] ?? []
+    let colorKey = t.isDark ? "colorDark" : "colorLight"
+
+    struct NoteItem {
+        let num: String
+        let title: String
+        let summary: String
+        let sub: String
+        let icon: String
+        let col: UInt32
     }
 
-    let totalFrames = 110
-    let baseDelayCs = 5
-    let snakeLen = 10
+    let items: [NoteItem] = rawItems.isEmpty
+        ? [NoteItem(num: "01", title: "Measure First", summary: "Telemetry settles arguments faster than intuition.", sub: "Logs and traces before tuning.", icon: "gauge", col: t.blue)]
+        : rawItems.map {
+            NoteItem(
+                num: $0["num"] as? String ?? "01",
+                title: $0["title"] as? String ?? "",
+                summary: $0["summary"] as? String ?? "",
+                sub: $0["sub"] as? String ?? "",
+                icon: $0["icon"] as? String ?? "gauge",
+                col: parseHex(($0[colorKey] ?? $0["color"]) as? String ?? "#58A6FF")
+            )
+        }
+
+    let W = 1200, H = 186
+    let framesPerItem = 26
+    let transFrames = 6
+    let totalFrames = max(26, items.count * framesPerItem)
+    let baseDelayCs = 7
     var frames: [RenderedFrame] = []
 
     for f in 0..<totalFrames {
-        let headIdx = (f * 2) % totalCells
+        let p = Double(f) / Double(totalFrames)
+        let curIdx = (f / framesPerItem) % items.count
+        let nextIdx = (curIdx + 1) % items.count
+        let localF = f % framesPerItem
+        let slideT: CGFloat = localF >= (framesPerItem - transFrames)
+            ? easeOutCubic(CGFloat(localF - (framesPerItem - transFrames)) / CGFloat(transFrames))
+            : 0.0
+
+        let activeItem = items[curIdx]
         let ctx = makeContext(width: W, height: H)
         let cardRect = CGRect(x: 2, y: 2, width: CGFloat(W - 4), height: CGFloat(H - 4))
 
@@ -807,39 +878,74 @@ func renderSnakeGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
         ctx.setFillColor(color(t.bg))
         ctx.fill(cardRect)
 
-        drawText(ctx, leftTitle, x: startX, y: 28, size: 13.5, mono: true, color: color(t.textMuted), bold: true)
-        drawText(ctx, rightSub, x: CGFloat(W) - startX, y: 28, size: 13.5, mono: true, color: color(t.green), align: "right", bold: true)
-
-        for pIdx in 0..<totalCells {
-            let (c, r) = path[pIdx]
-            let distBehind = (headIdx - pIdx + totalCells) % totalCells
-            let isEaten = distBehind > 0 && distBehind < 95
-            let lvl = isEaten ? 0 : cellLevel[r][c]
-            let tx = startX + CGFloat(c) * step
-            let ty = startY + CGFloat(r) * step
-            fillRoundedRect(ctx, rect: CGRect(x: tx, y: ty, width: cell, height: cell), radius: 4, fill: color(greens[lvl]))
-        }
-
-        for s in stride(from: snakeLen - 1, through: 0, by: -1) {
-            let idx = (headIdx - s + totalCells) % totalCells
-            let (c, r) = path[idx]
-            let tx = startX + CGFloat(c) * step
-            let ty = startY + CGFloat(r) * step
-            let frac = CGFloat(snakeLen - s) / CGFloat(snakeLen)
-            let pad = (1.0 - frac) * 3.0
-            let sCol: UInt32 = s == 0 ? 0x58A6FF : (s < 4 ? 0x38BDF8 : 0xA371F7)
-            fillRoundedRect(
-                ctx,
-                rect: CGRect(x: tx + pad, y: ty + pad, width: cell - pad * 2, height: cell - pad * 2),
-                radius: s == 0 ? 6 : 5,
-                fill: color(sCol, alpha: 0.45 + 0.55 * frac)
-            )
-            if s == 0 {
-                ctx.setFillColor(color(t.bg))
-                ctx.fillEllipse(in: CGRect(x: tx + 4.5, y: ty + 5, width: 3.5, height: 3.5))
-                ctx.fillEllipse(in: CGRect(x: tx + 10.5, y: ty + 5, width: 3.5, height: 3.5))
+        for gy in stride(from: 20, to: H - 14, by: 24) {
+            for gx in stride(from: 24, to: W - 16, by: 24) {
+                ctx.setFillColor(color(t.gridDot, alpha: t.isDark ? 0.42 : 0.55))
+                ctx.fillEllipse(in: CGRect(x: CGFloat(gx), y: CGFloat(gy), width: 1.8, height: 1.8))
             }
         }
+
+        // Left accent rail
+        ctx.setFillColor(color(activeItem.col))
+        ctx.fill(CGRect(x: 2, y: 2, width: 6, height: CGFloat(H - 4)))
+
+        // Top header bar
+        fillRoundedRect(ctx, rect: CGRect(x: 28, y: 18, width: 196, height: 26), radius: 13, fill: color(t.surface), stroke: color(t.border), lineWidth: 1.2)
+        ctx.setFillColor(color(activeItem.col))
+        ctx.fillEllipse(in: CGRect(x: 40, y: 26.5, width: 9, height: 9))
+        drawText(ctx, leftTitle, x: 56, y: 36, size: 12.5, mono: true, color: color(t.textBody), bold: true)
+
+        drawText(ctx, rightLabel, x: 242, y: 36, size: 12.5, mono: true, color: color(t.textMuted), bold: false)
+
+        // Step selector pills top-right
+        let pillW: CGFloat = 38, pillGap: CGFloat = 8
+        let rightEdge = CGFloat(W - 28)
+        for (idx, item) in items.enumerated() {
+            let px = rightEdge - CGFloat(items.count - idx) * (pillW + pillGap) + pillGap
+            let isLit = (idx == curIdx)
+            fillRoundedRect(
+                ctx,
+                rect: CGRect(x: px, y: 18, width: pillW, height: 26),
+                radius: 8,
+                fill: color(isLit ? t.surfaceAlt : t.surface),
+                stroke: color(isLit ? item.col : t.border),
+                lineWidth: isLit ? 1.8 : 1.2
+            )
+            drawText(ctx, item.num, x: px + pillW / 2, y: 35.5, size: 12, mono: true, color: color(isLit ? item.col : t.textMuted), align: "center", bold: true)
+        }
+
+        // Content viewport clip for crisp vertical slide transition
+        let viewport = CGRect(x: 28, y: 54, width: CGFloat(W - 56), height: 118)
+        ctx.saveGState()
+        ctx.clip(to: viewport)
+
+        let drawNote: (Int, CGFloat) -> Void = { idx, yOff in
+            let item = items[idx]
+            drawNoteIcon(ctx, kind: item.icon, cx: 92, cy: 112 + yOff, col: item.col, phase: p)
+
+            let badgeRect = CGRect(x: 158, y: 74 + yOff, width: 72, height: 24)
+            fillRoundedRect(ctx, rect: badgeRect, radius: 7, fill: color(t.surface), stroke: color(item.col, alpha: 0.7), lineWidth: 1.2)
+            drawText(ctx, "NOTE \(item.num)", x: 194, y: 90.5 + yOff, size: 11.5, mono: true, color: color(item.col), align: "center", bold: true)
+
+            drawText(ctx, item.title, x: 244, y: 94 + yOff, size: 24, mono: false, color: color(t.textPrimary), bold: true)
+            drawText(ctx, item.summary, x: 158, y: 128 + yOff, size: 18, mono: false, color: color(t.textBody), bold: true)
+            drawText(ctx, item.sub, x: 158, y: 154 + yOff, size: 13.5, mono: true, color: color(t.textMuted), bold: false)
+        }
+
+        if slideT == 0 {
+            drawNote(curIdx, 0)
+        } else {
+            drawNote(curIdx, -118.0 * slideT)
+            drawNote(nextIdx, 118.0 * (1.0 - slideT))
+        }
+        ctx.restoreGState()
+
+        // Bottom continuous progress rail
+        ctx.setFillColor(color(t.surface))
+        ctx.fill(CGRect(x: 2, y: CGFloat(H - 6), width: CGFloat(W - 4), height: 4))
+        let itemProg = (CGFloat(curIdx) + (CGFloat(localF) + 1.0) / CGFloat(framesPerItem)) / CGFloat(items.count)
+        ctx.setFillColor(color(activeItem.col, alpha: 0.85))
+        ctx.fill(CGRect(x: 2, y: CGFloat(H - 6), width: CGFloat(W - 4) * itemProg, height: 4))
 
         ctx.restoreGState()
         addRoundedPath(ctx, rect: cardRect, radius: 18)
@@ -850,7 +956,7 @@ func renderSnakeGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
         frames.append(makeRenderedFrame(ctx: ctx))
     }
 
-    saveOptimizedGIF(frames: frames, width: W, height: H, url: modeOutDir.appendingPathComponent("contrib-snake.gif"), baseDelayCs: baseDelayCs)
+    saveOptimizedGIF(frames: frames, width: W, height: H, url: modeOutDir.appendingPathComponent("engineering-notes.gif"), baseDelayCs: baseDelayCs)
 }
 
 // =========================================================================
@@ -929,6 +1035,6 @@ for mode in ["dark", "light"] {
     if onlyTarget == "all" || onlyTarget == "hero" { renderHeroGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
     if onlyTarget == "all" || onlyTarget == "radar" { renderAgentRadarGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
     if onlyTarget == "all" || onlyTarget == "desk" { renderCoderDeskGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
-    if onlyTarget == "all" || onlyTarget == "snake" { renderSnakeGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
+    if onlyTarget == "all" || onlyTarget == "notes" { renderEngineeringNotesGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
     if onlyTarget == "all" || onlyTarget == "footer" { renderFooterGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
 }

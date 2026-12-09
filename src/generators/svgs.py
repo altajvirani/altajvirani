@@ -83,52 +83,177 @@ def render_role_card(config: Dict[str, Any], out_dir: Path, mode: str) -> Path:
     return out
 
 
-def render_card_svg(card: Dict[str, Any], filename: str, theme: Dict[str, Any], out_dir: Path, mode: str, footer_cta: str = "open repo ↗") -> Path:
+def _card_icon(icon_name: str, stroke_col: str, accent_col: str) -> str:
+    if icon_name == "microsoft":
+        return (
+            '<g transform="translate(26 28)">\n'
+            '    <rect x="0" y="0" width="9" height="9" rx="1.5" fill="#F25022"/>\n'
+            '    <rect x="11" y="0" width="9" height="9" rx="1.5" fill="#7FBA00"/>\n'
+            '    <rect x="0" y="11" width="9" height="9" rx="1.5" fill="#00A4EF"/>\n'
+            '    <rect x="11" y="11" width="9" height="9" rx="1.5" fill="#FFB900"/>\n'
+            '  </g>'
+        )
+    if icon_name == "spark":
+        return (
+            f'<g transform="translate(24 27)" fill="none" stroke="{esc(accent_col)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n'
+            '    <path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2z"/>\n'
+            f'    <circle cx="19" cy="4" r="1.5" fill="{esc(accent_col)}" stroke="none"/>\n'
+            '  </g>'
+        )
+    if icon_name == "bolt":
+        return (
+            f'<g transform="translate(24 27)" fill="none" stroke="{esc(accent_col)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n'
+            '    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>\n'
+            '  </g>'
+        )
+    if icon_name == "cap":
+        return (
+            f'<g transform="translate(24 28)" fill="none" stroke="{esc(accent_col)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n'
+            '    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>\n'
+            '    <path d="M6 12v5c3 3 9 3 12 0v-5"/>\n'
+            '  </g>'
+        )
+    if icon_name == "paper":
+        return (
+            f'<g transform="translate(22 26)" fill="none" stroke="{esc(accent_col)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n'
+            '    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>\n'
+            '    <polyline points="14 2 14 8 20 8"/>\n'
+            '    <line x1="8" y1="13" x2="16" y2="13"/>\n'
+            '    <line x1="8" y1="17" x2="13" y2="17"/>\n'
+            '  </g>'
+        )
+    if icon_name == "stamp":
+        return (
+            f'<g transform="translate(22 26)" fill="none" stroke="{esc(accent_col)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n'
+            '    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>\n'
+            '    <polyline points="9 12 11 14 15 10"/>\n'
+            '  </g>'
+        )
+    if icon_name == "plug":
+        return (
+            f'<g transform="translate(22 26)" fill="none" stroke="{esc(accent_col)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n'
+            '    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>\n'
+            '    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>\n'
+            '    <line x1="12" y1="22.08" x2="12" y2="12"/>\n'
+            '  </g>'
+        )
+    return (
+        f'<g transform="translate(26 30)" fill="none" stroke="{esc(stroke_col)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n'
+        '    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>\n'
+        '  </g>'
+    )
+
+
+def render_card_svg(
+    card: Dict[str, Any],
+    filename: str,
+    theme: Dict[str, Any],
+    out_dir: Path,
+    mode: str,
+    footer_cta: str = "view ↗",
+    card_style: str = "default",
+    width: int = 580,
+) -> Path:
     sans = theme["fontSans"]
     mono = theme["fontMono"]
     name = card["name"]
     tag = card["tag"]
     desc1 = card.get("desc1", "")
     desc2 = card.get("desc2", "")
-    lang = card.get("lang", "")
-    lang_col = card.get("langColor", theme["blue"])
-    accent = card.get("accent", theme["blue"])
-    title_size = 19 if len(name) > 16 else 24
-
-    pill_w = max(140, min(190, len(tag) * 9 + 34))
-    pill_x = 580 - 26 - pill_w
-    pill_cx = pill_x + pill_w / 2.0
+    meta_label = card.get("meta") or card.get("lang", "")
+    meta_col = _pick(card, "metaColor", mode, card.get("langColor", theme["blue"]))
+    accent = _pick(card, "accent", mode, theme["blue"])
+    cta = card.get("cta", footer_cta)
     clip_id = f"clip-{card['id']}-{mode}"
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="580" height="184" viewBox="0 0 580 184" role="img" aria-labelledby="title desc">
+    if card_style == "artifact" or width <= 420:
+        height = 178
+        title_size = 20 if len(name) > 13 else 22
+        pill_w = max(112, min(156, len(tag) * 8 + 26))
+        pill_x = width - 22 - pill_w
+        pill_cx = pill_x + pill_w / 2.0
+        dot_grid_id = f"art-grid-{card['id']}-{mode}"
+        icon_svg = _card_icon(card.get("icon", "paper"), theme["textMuted"], accent)
+
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">{esc(name)} · {esc(tag)}</title>
   <desc id="desc">{esc(desc1)} {esc(desc2)}</desc>
   <defs>
     <clipPath id="{esc(clip_id)}">
-      <rect x="2" y="2" width="576" height="180" rx="16"/>
+      <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="16"/>
+    </clipPath>
+    <pattern id="{esc(dot_grid_id)}" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="{theme["gridDot"]}" fill-opacity="0.55"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#{esc(clip_id)})">
+    <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="16" fill="{theme["bg"]}"/>
+    <rect x="2" y="2" width="{width - 4}" height="64" fill="url(#{esc(dot_grid_id)})"/>
+    <rect x="2" y="2" width="{width - 4}" height="4.5" fill="{esc(accent)}"/>
+  </g>
+  <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="16" fill="none" stroke="{theme["border"]}" stroke-width="2"/>
+
+  {icon_svg}
+  <text x="54" y="45" font-family="{sans}" font-size="{title_size}" font-weight="800" fill="{theme["textPrimary"]}">{esc(name)}</text>
+
+  <rect x="{pill_x}" y="23" width="{pill_w}" height="28" rx="14" fill="{theme["surface"]}" stroke="{theme["border"]}" stroke-width="1.2"/>
+  <text x="{pill_cx:.1f}" y="41" text-anchor="middle" font-family="{mono}" font-size="12" font-weight="700" fill="{esc(accent)}">{esc(tag)}</text>
+
+  <text x="22" y="88" font-family="{sans}" font-size="15.5" font-weight="500" fill="{theme["textBody"]}">{esc(desc1)}</text>
+  <text x="22" y="111" font-family="{sans}" font-size="15.5" font-weight="500" fill="{theme["textMuted"]}">{esc(desc2)}</text>
+
+  <circle cx="29" cy="147" r="5" fill="{esc(meta_col)}"/>
+  <text x="41" y="152" font-family="{mono}" font-size="13.5" font-weight="600" fill="{theme["textBody"]}">{esc(meta_label)}</text>
+  <text x="{width - 22}" y="152" text-anchor="end" font-family="{mono}" font-size="13.5" font-weight="700" fill="{esc(accent)}">{esc(cta)}</text>
+</svg>
+'''
+    else:
+        height = 184
+        title_size = 20 if len(name) > 20 else 23
+        pill_w = max(142, min(194, len(tag) * 8.5 + 32))
+        pill_x = width - 26 - pill_w
+        pill_cx = pill_x + pill_w / 2.0
+        icon_svg = _card_icon(card.get("icon", "book"), theme["textMuted"], accent)
+
+        rail_svg = (
+            f'<rect x="2" y="2" width="6" height="{height - 4}" fill="{esc(accent)}"/>'
+            if card_style == "credential"
+            else f'<rect x="2" y="2" width="{width - 4}" height="5" fill="{esc(accent)}"/>'
+        )
+        badge_circle = (
+            f'<g transform="translate(26 142)" fill="none" stroke="{esc(meta_col)}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            f'<circle cx="8" cy="8" r="7"/><polyline points="5.5 8.2 7.2 10 10.8 6.2"/></g>'
+            if card_style == "credential"
+            else f'<circle cx="34" cy="152" r="6.5" fill="{esc(meta_col)}"/>'
+        )
+
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
+  <title id="title">{esc(name)} · {esc(tag)}</title>
+  <desc id="desc">{esc(desc1)} {esc(desc2)}</desc>
+  <defs>
+    <clipPath id="{esc(clip_id)}">
+      <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="16"/>
     </clipPath>
   </defs>
   <g clip-path="url(#{esc(clip_id)})">
-    <rect x="2" y="2" width="576" height="180" rx="16" fill="{theme["bg"]}"/>
-    <rect x="2" y="2" width="576" height="5" fill="{esc(accent)}"/>
+    <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="16" fill="{theme["bg"]}"/>
+    {rail_svg}
   </g>
-  <rect x="2" y="2" width="576" height="180" rx="16" fill="none" stroke="{theme["border"]}" stroke-width="2"/>
+  <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="16" fill="none" stroke="{theme["border"]}" stroke-width="2"/>
 
-  <g transform="translate(26 30)" fill="none" stroke="{theme["textMuted"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-  </g>
+  {icon_svg}
 
-  <text x="58" y="47" font-family="{sans}" font-size="{title_size}" font-weight="700" fill="{theme["blue"]}">{esc(name)}</text>
+  <text x="58" y="46" font-family="{sans}" font-size="{title_size}" font-weight="700" fill="{theme["textPrimary"]}">{esc(name)}</text>
 
-  <rect x="{pill_x}" y="25" width="{pill_w}" height="30" rx="15" fill="{theme["surface"]}" stroke="{theme["border"]}" stroke-width="1.2"/>
-  <text x="{pill_cx:.1f}" y="45" text-anchor="middle" font-family="{mono}" font-size="13.5" font-weight="600" fill="{esc(accent)}">{esc(tag)}</text>
+  <rect x="{pill_x}" y="24" width="{pill_w}" height="30" rx="15" fill="{theme["surface"]}" stroke="{theme["border"]}" stroke-width="1.2"/>
+  <text x="{pill_cx:.1f}" y="44" text-anchor="middle" font-family="{mono}" font-size="13" font-weight="600" fill="{esc(accent)}">{esc(tag)}</text>
 
-  <text x="26" y="92" font-family="{sans}" font-size="17" font-weight="500" fill="{theme["textBody"]}">{esc(desc1)}</text>
-  <text x="26" y="117" font-family="{sans}" font-size="17" font-weight="500" fill="{theme["textMuted"]}">{esc(desc2)}</text>
+  <text x="26" y="92" font-family="{sans}" font-size="16.5" font-weight="500" fill="{theme["textBody"]}">{esc(desc1)}</text>
+  <text x="26" y="117" font-family="{sans}" font-size="16.5" font-weight="500" fill="{theme["textMuted"]}">{esc(desc2)}</text>
 
-  <circle cx="34" cy="152" r="6.5" fill="{esc(lang_col)}"/>
-  <text x="49" y="158" font-family="{mono}" font-size="15.5" font-weight="600" fill="{theme["textBody"]}">{esc(lang)}</text>
-  <text x="554" y="158" text-anchor="end" font-family="{mono}" font-size="15" font-weight="600" fill="{theme["blue"]}">{esc(footer_cta)}</text>
+  {badge_circle}
+  <text x="49" y="156" font-family="{mono}" font-size="14.5" font-weight="600" fill="{theme["textBody"]}">{esc(meta_label)}</text>
+  <text x="{width - 26}" y="156" text-anchor="end" font-family="{mono}" font-size="14.5" font-weight="700" fill="{esc(accent)}">{esc(cta)}</text>
 </svg>
 '''
     out = out_dir / filename
@@ -224,8 +349,22 @@ def generate_all_svgs(config: Dict[str, Any], assets_root: Path) -> List[Path]:
 
         for sec in config.get("sections", []):
             if sec.get("enabled", True) and sec.get("type") == "cards":
-                cta = sec.get("cardCta", "view →")
+                cta = sec.get("cardCta", "view ↗")
+                style = sec.get("cardStyle", "default")
+                cols = int(sec.get("columns", 2))
+                w = 384 if cols >= 3 else 580
                 for card in sec.get("cards", []):
-                    generated.append(render_card_svg(card, f"card-{sec['id']}-{card['id']}.svg", theme, out_dir, mode, footer_cta=cta))
+                    generated.append(
+                        render_card_svg(
+                            card,
+                            f"card-{sec['id']}-{card['id']}.svg",
+                            theme,
+                            out_dir,
+                            mode,
+                            footer_cta=cta,
+                            card_style=style,
+                            width=w,
+                        )
+                    )
 
     return generated

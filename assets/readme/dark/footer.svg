@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="104" viewBox="0 0 1200 104" role="img" aria-labelledby="title desc">
   <title id="title">Profile Footer</title>
-  <desc id="desc">Keep building. Stay curious.  ·  compiled from config/profile.json</desc>
+  <desc id="desc">Keep building. Stay curious.</desc>
   <defs>
     <linearGradient id="wave-dark" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#58A6FF"/>
@@ -17,5 +17,5 @@
     <path d="M 0 74 Q 300 34 600 68 T 1200 60" fill="none" stroke="url(#wave-dark)" stroke-width="2.5"/>
   </g>
   <rect x="2" y="2" width="1196" height="100" rx="18" fill="none" stroke="#30363D" stroke-width="2"/>
-  <text x="600" y="50" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#C9D1D9">Keep building. Stay curious.  ·  compiled from config/profile.json</text>
+  <text x="600" y="50" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#C9D1D9">Keep building. Stay curious.</text>
 </svg>

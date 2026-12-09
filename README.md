@@ -2,23 +2,23 @@
 
 <div align="center">
 
-<a href="https://github.com/altajvirani">
+<a href="https://github.com/altajvirani" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/hero.gif" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/hero.gif" />
-    <img src="./assets/readme/dark/hero.gif" width="100%" alt="Hey, I&#x27;m Altaj Virani: Software Engineer at LTM (Microsoft Business Unit) building with MCP, Microsoft Foundry, FastAPI, GitHub Copilot, Copilot Studio, and Azure" />
+    <img src="./assets/readme/dark/hero.gif" width="100%" alt="Hey, I&#x27;m Altaj Virani: Software Engineer at LTM (Microsoft Business Unit) in Mumbai, India" />
   </picture>
 </a>
 
 <br /><br />
 
-[![Website](https://img.shields.io/badge/Website-altajvirani.vercel.app-0D1117?style=for-the-badge&logo=vercel&logoColor=white)](https://altajvirani.vercel.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-altajvirani-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/altajvirani/)
-[![X](https://img.shields.io/badge/X-%40AltajVirani-0D1117?style=for-the-badge&logo=x&logoColor=white)](https://x.com/AltajVirani)
-[![Stack Overflow](https://img.shields.io/badge/Stack_Overflow-Altaj-F58025?style=for-the-badge&logo=stackoverflow&logoColor=white)](https://stackoverflow.com/users/10182929/altaj-virani)
-[![Email](https://img.shields.io/badge/Email-altajatwork%40gmail.com-EA580C?style=for-the-badge&logo=gmail&logoColor=white)](mailto:altajatwork@gmail.com)
+<a href="https://altajvirani.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Website-altajvirani.vercel.app-0D1117?style=for-the-badge&logo=vercel&logoColor=white" alt="Website" /></a>
+<a href="https://www.linkedin.com/in/altajvirani/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LinkedIn-altajvirani-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="https://x.com/AltajVirani" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/X-%40AltajVirani-0D1117?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
+<a href="https://stackoverflow.com/users/10182929/altaj-virani" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Stack_Overflow-Altaj-F58025?style=for-the-badge&logo=stackoverflow&logoColor=white" alt="Stack Overflow" /></a>
+<a href="mailto:altajatwork@gmail.com" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Email-altajatwork%40gmail.com-EA580C?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 
-<sub><a href="#what-im-into">What I&#x27;m Into</a> · <a href="#projects--research">Projects &amp; Research</a> · <a href="#tech-stack">Tech Stack</a> · <a href="./config/profile.json">Config Source</a></sub>
+<sub><a href="#what-im-into">What I&#x27;m Into</a> · <a href="#certifications--learning">Certifications &amp; Learning</a> · <a href="#published-beyond-github">Published Beyond GitHub</a> · <a href="#tech-stack">Tech Stack</a></sub>
 
 <br />
 
@@ -40,80 +40,89 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/coder-desk.gif" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/coder-desk.gif" />
-  <img align="right" src="./assets/readme/dark/coder-desk.gif" width="320" alt="Animated developer desk with scrolling mcp_server.py code, blinking mini desk-bot, terminal prompt, and steaming coffee" />
+  <img align="right" src="./assets/readme/dark/coder-desk.gif" width="320" alt="Animated developer desk with scrolling code, blinking mini desk-bot, terminal prompt, and steaming coffee" />
 </picture>
 
 ### What I'm Into
 
-* **Agentic AI & Copilots**: Building workflows, toolkits, and **MCP** servers across **Microsoft Foundry**, **GitHub Copilot**, **Copilot Studio**, **M365 Copilot**, and **Power Automate**.
-* **Cloud & Backend APIs**: Writing **Python** (**FastAPI**, **Flask**) and **C# / .NET** services running on **Microsoft Azure** and **Docker**.
-* **NLP & Applied AI**: Experimenting with **RAG**, vector search, and transformer pipelines (**T5**, **BERT**).
-* **Developer Tooling & Web**: Crafting **TypeScript**, **React**, and **Next.js** interfaces alongside **VS Code** extensions.
+* **Agentic Workflows**: Teaching tools and editors to collaborate cleanly across APIs, docs, and prompts.
+* **Backend Craft**: Reliable cloud services, clear data contracts, and resilient APIs in Python and C#.
+* **Applied Language Tech**: Question synthesis research, semantic search, and local-first offline retrieval.
+* **Developer Ergonomics**: Editor extensions and tactile web UIs built to remove repetitive friction.
 
 <br clear="right" />
-
-> [!TIP]
-> This profile README is compiled declaratively from [`config/profile.json`](./config/profile.json) using modular Python SVG builders, Swift CoreGraphics GIF renderers, and GitHub Actions.
 
 ---
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/contrib-snake.gif" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/contrib-snake.gif" />
-    <img src="./assets/readme/dark/contrib-snake.gif" width="100%" alt="Animated GitHub contribution snake gliding across green tiles" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/engineering-notes.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/engineering-notes.gif" />
+    <img src="./assets/readme/dark/engineering-notes.gif" width="100%" alt="Animated engineering field notes: Measure First, Respect Boundaries, Visuals Unlock Speed, Ship Beyond Code" />
   </picture>
 </p>
 
-### Projects & Research
+---
+
+### Certifications & Learning
 
 <p align="center">
-  <a href="https://github.com/altajvirani/Portfolio">
+  <a href="https://learn.microsoft.com/api/credentials/share/en-in/altajvirani/C0872E8742B2D90?sharingId=48999C5125E08B64" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-portfolio.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-portfolio.svg" />
-      <img src="./assets/readme/dark/repo-portfolio.svg" width="49%" alt="Portfolio: Tactile papercraft engineering showcase with 3D origami hero, Gemini chat, and MCP server" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-certifications-ai-900.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-certifications-ai-900.svg" />
+      <img src="./assets/readme/dark/card-certifications-ai-900.svg" width="49%" alt="Microsoft Certified: Azure AI Fundamentals (AI-900)" />
     </picture>
   </a>
-  <a href="https://github.com/altajvirani/SnapWright">
+  <a href="https://ude.my/UC-e65a23d5-0f7f-4f02-816e-aaf2e53c4401" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-snapwright.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-snapwright.svg" />
-      <img src="./assets/readme/dark/repo-snapwright.svg" width="49%" alt="SnapWright: Open-source VS Code extension automating Page Object scaffolding and singleton PageFactory patterns" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-certifications-ai-foundry.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-certifications-ai-foundry.svg" />
+      <img src="./assets/readme/dark/card-certifications-ai-foundry.svg" width="49%" alt="Azure AI Studio (AI Foundry) certification" />
     </picture>
   </a>
-  <a href="https://github.com/altajvirani/AutoQAGen">
+  <a href="https://ude.my/UC-ed09d39d-725e-474e-8f85-4b0a3b33615c/" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-autoqagen.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-autoqagen.svg" />
-      <img src="./assets/readme/dark/repo-autoqagen.svg" width="49%" alt="AutoQAGen: T5, NER, Sense2Vec QA synthesis pipeline and IEEE ICSCSS 2023 paper" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-certifications-azure-functions.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-certifications-azure-functions.svg" />
+      <img src="./assets/readme/dark/card-certifications-azure-functions.svg" width="49%" alt="Azure Functions Masterclass certification" />
     </picture>
   </a>
-  <a href="https://github.com/altajvirani/AutoQA">
+  <a href="https://drive.google.com/file/d/13Ar1FiG4B4QjiCjCQi0kefs5FlJq7o77/view" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-autoqa.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-autoqa.svg" />
-      <img src="./assets/readme/dark/repo-autoqa.svg" width="49%" alt="AutoQA: Offline TF-IDF document Q&amp;A desktop engine with Govt. Copyright" />
-    </picture>
-  </a>
-  <a href="https://github.com/altajvirani/Nivesh">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-nivesh.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-nivesh.svg" />
-      <img src="./assets/readme/dark/repo-nivesh.svg" width="49%" alt="Nivesh: Startup crowdfunding mobile app" />
-    </picture>
-  </a>
-  <a href="https://github.com/altajvirani/YouTubeLikeVideoSegments">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-segments.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-segments.svg" />
-      <img src="./assets/readme/dark/repo-segments.svg" width="49%" alt="YouTubeLikeVideoSegments: Custom Video.js player with chapter markers and seekbar tooltips" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-certifications-cs-foundations.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-certifications-cs-foundations.svg" />
+      <img src="./assets/readme/dark/card-certifications-cs-foundations.svg" width="49%" alt="B.E. and Diploma in Computer Engineering from University of Mumbai" />
     </picture>
   </a>
 </p>
 
+---
+
+### Published Beyond GitHub
+
 <p align="center">
-  <sub>More on GitHub: <a href="https://github.com/altajvirani/CRMDashboard">CRMDashboard</a> · <a href="https://github.com/altajvirani/NextJS-ToDo">NextJS-ToDo</a> · <a href="https://github.com/altajvirani?tab=repositories">All repositories →</a></sub>
+  <a href="https://drive.google.com/file/d/1lef8moQmUvzgtEttF1r9qbtEL74lxP0r/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-published-ieee-icscss.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-published-ieee-icscss.svg" />
+      <img src="./assets/readme/dark/card-published-ieee-icscss.svg" width="32%" alt="IEEE ICSCSS 2023 published paper on Automatic Question Answer Generation using T5 and NLP" />
+    </picture>
+  </a>
+  <a href="https://drive.google.com/file/d/1ae07j8Z6j2pZGD-Qdy74iskDIWAOfpcJ/view" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-published-govt-copyright.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-published-govt-copyright.svg" />
+      <img src="./assets/readme/dark/card-published-govt-copyright.svg" width="32%" alt="Government of India approved copyright for AutoQA AI" />
+    </picture>
+  </a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=altajvirani.snapwright" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-published-vscode-store.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-published-vscode-store.svg" />
+      <img src="./assets/readme/dark/card-published-vscode-store.svg" width="32%" alt="SnapWright published VS Code Marketplace extension" />
+    </picture>
+  </a>
 </p>
 
 ---
@@ -131,11 +140,9 @@
 ---
 
 <p align="center">
-  <a href="./config/profile.json">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/footer.gif" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/footer.gif" />
-    <img src="./assets/readme/dark/footer.gif" width="100%" alt="Keep building. Stay curious.  ·  compiled from config/profile.json" />
+    <img src="./assets/readme/dark/footer.gif" width="100%" alt="Keep building. Stay curious." />
   </picture>
-  </a>
 </p>

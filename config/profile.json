@@ -56,25 +56,25 @@
     "subtitle": "Software Engineer @ LTM (MSBU)  ·  Mumbai, India",
     "url": "https://github.com/altajvirani",
     "themedImage": "hero.gif",
-    "alt": "Hey, I'm Altaj Virani: Software Engineer at LTM (Microsoft Business Unit) building with MCP, Microsoft Foundry, FastAPI, GitHub Copilot, Copilot Studio, and Azure",
+    "alt": "Hey, I'm Altaj Virani: Software Engineer at LTM (Microsoft Business Unit) in Mumbai, India",
     "promptLines": [
       {
-        "text": "building with MCP, Microsoft Foundry & FastAPI",
+        "text": "turning messy workflows into calm software",
         "colorDark": "#58A6FF",
         "colorLight": "#2563EB"
       },
       {
-        "text": "crafting agents in GitHub Copilot & Copilot Studio",
+        "text": "building AI tools people actually enjoy using",
         "colorDark": "#39D353",
         "colorLight": "#059669"
       },
       {
-        "text": "writing Python, TypeScript, C# & .NET",
+        "text": "shipping APIs, editor plugins & crisp UIs",
         "colorDark": "#A371F7",
         "colorLight": "#7C3AED"
       },
       {
-        "text": "engineering cloud systems on Microsoft Azure",
+        "text": "based in Mumbai · always tinkering",
         "colorDark": "#F78166",
         "colorLight": "#D97706"
       }
@@ -124,9 +124,9 @@
   ],
   "quickNav": [
     { "label": "What I'm Into", "href": "#what-im-into" },
-    { "label": "Projects & Research", "href": "#projects--research" },
-    { "label": "Tech Stack", "href": "#tech-stack" },
-    { "label": "Config Source", "href": "./config/profile.json" }
+    { "label": "Certifications & Learning", "href": "#certifications--learning" },
+    { "label": "Published Beyond GitHub", "href": "#published-beyond-github" },
+    { "label": "Tech Stack", "href": "#tech-stack" }
   ],
   "roleCard": {
     "themedImage": "role-card.svg",
@@ -159,80 +159,6 @@
       { "label": "Azure", "colorDark": "#60A5FA", "colorLight": "#1D4ED8" }
     ]
   },
-  "projects": [
-    {
-      "id": "portfolio",
-      "name": "Portfolio",
-      "url": "https://github.com/altajvirani/Portfolio",
-      "tag": "Web Platform",
-      "desc1": "Tactile papercraft engineering showcase with a 3D origami",
-      "desc2": "hero, Gemini chat integration, and an MCP server.",
-      "lang": "TypeScript · React 19",
-      "langColor": "#3178C6",
-      "accent": "#58A6FF",
-      "alt": "Portfolio: Tactile papercraft engineering showcase with 3D origami hero, Gemini chat, and MCP server"
-    },
-    {
-      "id": "snapwright",
-      "name": "SnapWright",
-      "url": "https://github.com/altajvirani/SnapWright",
-      "tag": "VS Code Extension",
-      "desc1": "Open-source IDE extension automating Page Object scaffolding",
-      "desc2": "and singleton PageFactory patterns with smart AST imports.",
-      "lang": "TypeScript · VS Code API",
-      "langColor": "#3178C6",
-      "accent": "#A371F7",
-      "alt": "SnapWright: Open-source VS Code extension automating Page Object scaffolding and singleton PageFactory patterns"
-    },
-    {
-      "id": "autoqagen",
-      "name": "AutoQAGen",
-      "url": "https://github.com/altajvirani/AutoQAGen",
-      "tag": "IEEE ICSCSS '23",
-      "desc1": "T5 + NER + Sense2Vec pipeline for QA & distractor synthesis,",
-      "desc2": "evaluated against SQuAD baselines with BERT scoring.",
-      "lang": "Python · Flask · React",
-      "langColor": "#3572A5",
-      "accent": "#39D353",
-      "alt": "AutoQAGen: T5, NER, Sense2Vec QA synthesis pipeline and IEEE ICSCSS 2023 paper"
-    },
-    {
-      "id": "autoqa",
-      "name": "AutoQA",
-      "url": "https://github.com/altajvirani/AutoQA",
-      "tag": "Govt. Copyright",
-      "desc1": "Offline document Q&A desktop engine built with TF-IDF",
-      "desc2": "cosine similarity, NLTK, KivyMD, and Pyttsx3 speech output.",
-      "lang": "Python · Scikit-learn",
-      "langColor": "#3572A5",
-      "accent": "#F0883E",
-      "alt": "AutoQA: Offline TF-IDF document Q&A desktop engine with Govt. Copyright"
-    },
-    {
-      "id": "nivesh",
-      "name": "Nivesh",
-      "url": "https://github.com/altajvirani/Nivesh",
-      "tag": "Mobile Fintech",
-      "desc1": "Startup crowdfunding & micro-investment mobile platform",
-      "desc2": "with campaign progress views and milestone tracking.",
-      "lang": "Android · Firebase · REST",
-      "langColor": "#3FB950",
-      "accent": "#8B5CF6",
-      "alt": "Nivesh: Startup crowdfunding mobile app"
-    },
-    {
-      "id": "segments",
-      "name": "YouTubeLikeVideoSegments",
-      "url": "https://github.com/altajvirani/YouTubeLikeVideoSegments",
-      "tag": "Web Video UI",
-      "desc1": "Customizable Video.js player featuring segmented chapter",
-      "desc2": "markers, seekbar hover tooltips, and time intervals.",
-      "lang": "JavaScript · Video.js",
-      "langColor": "#F1E05A",
-      "accent": "#2563EB",
-      "alt": "YouTubeLikeVideoSegments: Custom Video.js player with chapter markers and seekbar tooltips"
-    }
-  ],
   "techStack": [
     {
       "title": "AI, COPILOTS & CLOUD",
@@ -288,14 +214,51 @@
     "fileLabel": "mcp_server.py",
     "caption": "code · agents · caffeine"
   },
-  "snake": {
-    "title": "// contribution-snake.exe",
-    "subtitle": "commit · push · repeat"
+  "engineeringNotes": {
+    "headerLabel": "// field-notes.log",
+    "headerRight": "lessons from building",
+    "items": [
+      {
+        "num": "01",
+        "title": "Measure First",
+        "summary": "Telemetry settles arguments faster than intuition.",
+        "sub": "Logs, real traces, and clean baselines before tuning anything.",
+        "icon": "gauge",
+        "colorDark": "#58A6FF",
+        "colorLight": "#2563EB"
+      },
+      {
+        "num": "02",
+        "title": "Respect Boundaries",
+        "summary": "Validate inputs early, cache secrets, keep TLS strict.",
+        "sub": "Privacy and security belong in the defaults, not late patches.",
+        "icon": "shield",
+        "colorDark": "#39D353",
+        "colorLight": "#059669"
+      },
+      {
+        "num": "03",
+        "title": "Visuals Unlock Speed",
+        "summary": "Small tools, diagrams, and clear docs turn chaos into flow.",
+        "sub": "Complex systems become calm once people can see the seams.",
+        "icon": "layers",
+        "colorDark": "#A371F7",
+        "colorLight": "#7C3AED"
+      },
+      {
+        "num": "04",
+        "title": "Ship Beyond Code",
+        "summary": "Research papers, registered IP, and tools outlast one commit.",
+        "sub": "Ideas matter most when others can verify and build on them.",
+        "icon": "compass",
+        "colorDark": "#F0883E",
+        "colorLight": "#D97706"
+      }
+    ]
   },
   "footer": {
-    "text": "Keep building. Stay curious.  ·  compiled from config/profile.json",
-    "themedImage": "footer.gif",
-    "url": "./config/profile.json"
+    "text": "Keep building. Stay curious.",
+    "themedImage": "footer.gif"
   },
   "sections": [
     {
@@ -314,51 +277,170 @@
         "themedImage": "coder-desk.gif",
         "align": "right",
         "width": 320,
-        "alt": "Animated developer desk with scrolling mcp_server.py code, blinking mini desk-bot, terminal prompt, and steaming coffee"
+        "alt": "Animated developer desk with scrolling code, blinking mini desk-bot, terminal prompt, and steaming coffee"
       },
       "bullets": [
         {
-          "label": "Agentic AI & Copilots",
-          "text": "Building workflows, toolkits, and **MCP** servers across **Microsoft Foundry**, **GitHub Copilot**, **Copilot Studio**, **M365 Copilot**, and **Power Automate**."
+          "label": "Agentic Workflows",
+          "text": "Teaching tools and editors to collaborate cleanly across APIs, docs, and prompts."
         },
         {
-          "label": "Cloud & Backend APIs",
-          "text": "Writing **Python** (**FastAPI**, **Flask**) and **C# / .NET** services running on **Microsoft Azure** and **Docker**."
+          "label": "Backend Craft",
+          "text": "Reliable cloud services, clear data contracts, and resilient APIs in Python and C#."
         },
         {
-          "label": "NLP & Applied AI",
-          "text": "Experimenting with **RAG**, vector search, and transformer pipelines (**T5**, **BERT**)."
+          "label": "Applied Language Tech",
+          "text": "Question synthesis research, semantic search, and local-first offline retrieval."
         },
         {
-          "label": "Developer Tooling & Web",
-          "text": "Crafting **TypeScript**, **React**, and **Next.js** interfaces alongside **VS Code** extensions."
+          "label": "Developer Ergonomics",
+          "text": "Editor extensions and tactile web UIs built to remove repetitive friction."
         }
-      ],
-      "admonition": {
-        "kind": "TIP",
-        "body": "This profile README is compiled declaratively from [`config/profile.json`](./config/profile.json) using modular Python SVG builders, Swift CoreGraphics GIF renderers, and GitHub Actions."
-      }
+      ]
     },
     {
-      "id": "contrib-snake",
+      "id": "engineering-notes",
       "type": "media_banner",
       "enabled": true,
       "dividerBefore": true,
-      "themedImage": "contrib-snake.gif",
+      "themedImage": "engineering-notes.gif",
       "width": "100%",
-      "alt": "Animated GitHub contribution snake gliding across green tiles"
+      "alt": "Animated engineering field notes: Measure First, Respect Boundaries, Visuals Unlock Speed, Ship Beyond Code"
     },
     {
-      "id": "projects",
-      "type": "project_grid",
+      "id": "certifications",
+      "type": "cards",
       "enabled": true,
-      "dividerBefore": false,
-      "heading": "Projects & Research",
-      "moreLinksLabel": "More on GitHub:",
-      "moreLinks": [
-        { "label": "CRMDashboard", "url": "https://github.com/altajvirani/CRMDashboard" },
-        { "label": "NextJS-ToDo", "url": "https://github.com/altajvirani/NextJS-ToDo" },
-        { "label": "All repositories →", "url": "https://github.com/altajvirani?tab=repositories" }
+      "dividerBefore": true,
+      "heading": "Certifications & Learning",
+      "columns": 2,
+      "cardStyle": "credential",
+      "cardCta": "verify ↗",
+      "cards": [
+        {
+          "id": "ai-900",
+          "name": "Azure AI Fundamentals",
+          "tag": "Microsoft · AI-900",
+          "desc1": "Core cloud AI workloads, NLP pipelines, computer vision,",
+          "desc2": "and Responsible AI governance principles.",
+          "meta": "Microsoft Certified",
+          "metaColorDark": "#58A6FF",
+          "metaColorLight": "#2563EB",
+          "accentDark": "#58A6FF",
+          "accentLight": "#2563EB",
+          "icon": "microsoft",
+          "cta": "credential ↗",
+          "url": "https://learn.microsoft.com/api/credentials/share/en-in/altajvirani/C0872E8742B2D90?sharingId=48999C5125E08B64",
+          "alt": "Microsoft Certified: Azure AI Fundamentals (AI-900)"
+        },
+        {
+          "id": "ai-foundry",
+          "name": "Azure AI Studio (Foundry)",
+          "tag": "Udemy · Applied AI",
+          "desc1": "Prompt flows, agent evaluation workflows, groundedness",
+          "desc2": "scoring, and production model deployments.",
+          "meta": "Completed Coursework",
+          "metaColorDark": "#39D353",
+          "metaColorLight": "#059669",
+          "accentDark": "#39D353",
+          "accentLight": "#059669",
+          "icon": "spark",
+          "cta": "certificate ↗",
+          "url": "https://ude.my/UC-e65a23d5-0f7f-4f02-816e-aaf2e53c4401",
+          "alt": "Azure AI Studio (AI Foundry) certification"
+        },
+        {
+          "id": "azure-functions",
+          "name": "Azure Functions Masterclass",
+          "tag": "Udemy · Serverless",
+          "desc1": "Event-driven serverless compute patterns, triggers,",
+          "desc2": "bindings, and scalable HTTP execution.",
+          "meta": "Completed Coursework",
+          "metaColorDark": "#A371F7",
+          "metaColorLight": "#7C3AED",
+          "accentDark": "#A371F7",
+          "accentLight": "#7C3AED",
+          "icon": "bolt",
+          "cta": "certificate ↗",
+          "url": "https://ude.my/UC-ed09d39d-725e-474e-8f85-4b0a3b33615c/",
+          "alt": "Azure Functions Masterclass certification"
+        },
+        {
+          "id": "cs-foundations",
+          "name": "Computer Engineering",
+          "tag": "Mumbai University",
+          "desc1": "B.E. & Diploma in CS: distributed computing, operating",
+          "desc2": "systems, data structures, databases & ML foundations.",
+          "meta": "Academic Degree",
+          "metaColorDark": "#F0883E",
+          "metaColorLight": "#D97706",
+          "accentDark": "#F0883E",
+          "accentLight": "#D97706",
+          "icon": "cap",
+          "cta": "degree record ↗",
+          "url": "https://drive.google.com/file/d/13Ar1FiG4B4QjiCjCQi0kefs5FlJq7o77/view",
+          "alt": "B.E. and Diploma in Computer Engineering from University of Mumbai"
+        }
+      ]
+    },
+    {
+      "id": "published",
+      "type": "cards",
+      "enabled": true,
+      "dividerBefore": true,
+      "heading": "Published Beyond GitHub",
+      "columns": 3,
+      "cardStyle": "artifact",
+      "cardCta": "view ↗",
+      "cards": [
+        {
+          "id": "ieee-icscss",
+          "name": "AutoQAGen",
+          "tag": "IEEE ICSCSS '23",
+          "desc1": "Peer-reviewed NLP paper on T5",
+          "desc2": "+ Sense2Vec QA synthesis.",
+          "meta": "Published Paper",
+          "metaColorDark": "#39D353",
+          "metaColorLight": "#059669",
+          "accentDark": "#39D353",
+          "accentLight": "#059669",
+          "icon": "paper",
+          "cta": "read pdf ↗",
+          "url": "https://drive.google.com/file/d/1lef8moQmUvzgtEttF1r9qbtEL74lxP0r/view?usp=sharing",
+          "alt": "IEEE ICSCSS 2023 published paper on Automatic Question Answer Generation using T5 and NLP"
+        },
+        {
+          "id": "govt-copyright",
+          "name": "AutoQA AI",
+          "tag": "Govt. of India",
+          "desc1": "Registered copyright for an",
+          "desc2": "offline TF-IDF Q&A desktop app.",
+          "meta": "Software Copyright",
+          "metaColorDark": "#F0883E",
+          "metaColorLight": "#D97706",
+          "accentDark": "#F0883E",
+          "accentLight": "#D97706",
+          "icon": "stamp",
+          "cta": "copyright doc ↗",
+          "url": "https://drive.google.com/file/d/1ae07j8Z6j2pZGD-Qdy74iskDIWAOfpcJ/view",
+          "alt": "Government of India approved copyright for AutoQA AI"
+        },
+        {
+          "id": "vscode-store",
+          "name": "SnapWright",
+          "tag": "VS Code Store",
+          "desc1": "Published TypeScript editor",
+          "desc2": "extension for AST scaffolding.",
+          "meta": "Marketplace Listing",
+          "metaColorDark": "#A371F7",
+          "metaColorLight": "#7C3AED",
+          "accentDark": "#A371F7",
+          "accentLight": "#7C3AED",
+          "icon": "plug",
+          "cta": "marketplace ↗",
+          "url": "https://marketplace.visualstudio.com/items?itemName=altajvirani.snapwright",
+          "alt": "SnapWright published VS Code Marketplace extension"
+        }
       ]
     },
     {
@@ -376,7 +458,6 @@
       "dividerBefore": true,
       "themedImage": "footer.gif",
       "width": "100%",
-      "url": "./config/profile.json",
       "altFrom": "footer.text"
     }
   ]

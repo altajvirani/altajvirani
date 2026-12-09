@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="178" viewBox="0 0 384 178" role="img" aria-labelledby="title desc">
+  <title id="title">AutoQA AI · Govt. of India</title>
+  <desc id="desc">Registered copyright for an offline TF-IDF Q&amp;A desktop app.</desc>
+  <defs>
+    <clipPath id="clip-govt-copyright-dark">
+      <rect x="2" y="2" width="380" height="174" rx="16"/>
+    </clipPath>
+    <pattern id="art-grid-govt-copyright-dark" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#30363D" fill-opacity="0.55"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#clip-govt-copyright-dark)">
+    <rect x="2" y="2" width="380" height="174" rx="16" fill="#0D1117"/>
+    <rect x="2" y="2" width="380" height="64" fill="url(#art-grid-govt-copyright-dark)"/>
+    <rect x="2" y="2" width="380" height="4.5" fill="#F0883E"/>
+  </g>
+  <rect x="2" y="2" width="380" height="174" rx="16" fill="none" stroke="#30363D" stroke-width="2"/>
+
+  <g transform="translate(22 26)" fill="none" stroke="#F0883E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    <polyline points="9 12 11 14 15 10"/>
+  </g>
+  <text x="54" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#F0F6FC">AutoQA AI</text>
+
+  <rect x="224" y="23" width="138" height="28" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <text x="293.0" y="41" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#F0883E">Govt. of India</text>
+
+  <text x="22" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#C9D1D9">Registered copyright for an</text>
+  <text x="22" y="111" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" fill="#8B949E">offline TF-IDF Q&amp;A desktop app.</text>
+
+  <circle cx="29" cy="147" r="5" fill="#F0883E"/>
+  <text x="41" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="600" fill="#C9D1D9">Software Copyright</text>
+  <text x="362" y="152" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#F0883E">copyright doc ↗</text>
+</svg>

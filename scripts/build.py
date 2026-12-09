@@ -23,7 +23,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gifs", action="store_true", help="Also re-render animated GIFs using Swift CoreGraphics/ImageIO (macOS)")
     parser.add_argument(
         "--only-gif",
-        choices=["all", "hero", "radar", "desk", "snake", "footer"],
+        choices=["all", "hero", "radar", "desk", "notes", "footer"],
         help="Re-render only a single animated GIF target (implies --gifs)",
     )
     parser.add_argument("--clean", action="store_true", help="Remove orphaned repo-*.svg and card-*.svg files not in config")
@@ -72,6 +72,10 @@ def clean_orphans(config: dict, assets_dir: Path) -> None:
             if path.name not in expected_cards:
                 path.unlink()
                 print(f"Removed orphaned {mode}/{path.name}")
+        stale_snake = mode_dir / "contrib-snake.gif"
+        if stale_snake.exists():
+            stale_snake.unlink()
+            print(f"Removed retired {mode}/contrib-snake.gif")
     for legacy in list(assets_dir.glob("*.svg")) + list(assets_dir.glob("*.gif")):
         legacy.unlink()
         print(f"Removed legacy flat asset {legacy.name}")
