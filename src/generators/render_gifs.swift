@@ -363,7 +363,12 @@ func loadTheme(mode: String) -> ThemePalette {
     )
 }
 
-struct Vec3 { var x: Double; var y: Double; var z: Double }
+func loadMascotImage() -> CGImage? {
+    let repoRoot = URL(fileURLWithPath: configPath).deletingLastPathComponent().deletingLastPathComponent()
+    let mascotUrl = repoRoot.appendingPathComponent("src/assets/mascot.png")
+    guard let src = CGImageSourceCreateWithURL(mascotUrl as CFURL, nil) else { return nil }
+    return CGImageSourceCreateImageAtIndex(src, 0, nil)
+}
 
 func renderHeroGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
     let heroCfg = config["hero"] as? [String: Any] ?? [:]
@@ -381,18 +386,7 @@ func renderHeroGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
     let totalFrames = max(40, lines.count * framesPerLine)
     let baseDelayCs = 6
     var frames: [RenderedFrame] = []
-
-    let baseVerts: [Vec3] = [
-        Vec3(x: 0, y: -1.12, z: 0), Vec3(x: 1.05, y: 0, z: 0),
-        Vec3(x: 0, y: 0, z: 1.05), Vec3(x: -1.05, y: 0, z: 0),
-        Vec3(x: 0, y: 0, z: -1.05), Vec3(x: 0, y: 1.12, z: 0)
-    ]
-    let faces: [([Int], UInt32)] = [
-        ([0, 1, 2], 0x58A6FF), ([0, 2, 3], 0x39D353),
-        ([0, 3, 4], 0xA371F7), ([0, 4, 1], 0x38BDF8),
-        ([5, 2, 1], 0xF78166), ([5, 3, 2], 0x2563EB),
-        ([5, 4, 3], 0x10B981), ([5, 1, 4], 0x8B5CF6),
-    ]
+    let mascotImg = loadMascotImage()
 
     for f in 0..<totalFrames {
         let p = Double(f) / Double(totalFrames)
@@ -445,11 +439,11 @@ func renderHeroGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
 
         drawText(ctx, subtitle, x: 58, y: 278, size: 16, mono: true, color: color(t.textMuted), bold: true)
 
-        let cx: CGFloat = 965, cy: CGFloat = 170
-        ctx.setFillColor(color(t.blue, alpha: t.isDark ? 0.07 : 0.09))
-        ctx.fillEllipse(in: CGRect(x: cx - 135, y: cy - 135, width: 270, height: 270))
-        ctx.setFillColor(color(t.purple, alpha: t.isDark ? 0.06 : 0.08))
-        ctx.fillEllipse(in: CGRect(x: cx - 90, y: cy - 90, width: 180, height: 180))
+        let cx: CGFloat = 970, cy: CGFloat = 172
+        ctx.setFillColor(color(t.blue, alpha: t.isDark ? 0.10 : 0.12))
+        ctx.fillEllipse(in: CGRect(x: cx - 140, y: cy - 140, width: 280, height: 280))
+        ctx.setFillColor(color(t.green, alpha: t.isDark ? 0.08 : 0.09))
+        ctx.fillEllipse(in: CGRect(x: cx - 96, y: cy - 96, width: 192, height: 192))
 
         let glyphs: [(String, Double, UInt32)] = [
             ("< />", 0.0, t.blue), ("{ }", Double.pi * 0.5, t.green),
@@ -459,59 +453,18 @@ func renderHeroGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
             let ang = p * 2.0 * Double.pi + offset
             let gx = cx + CGFloat(cos(ang) * 158.0)
             let gy = cy + CGFloat(sin(ang) * 114.0)
-            drawText(ctx, gStr, x: gx, y: gy, size: 15, mono: true, color: color(gCol, alpha: t.isDark ? 0.78 : 0.88), align: "center", bold: true)
+            drawText(ctx, gStr, x: gx, y: gy, size: 15, mono: true, color: color(gCol, alpha: t.isDark ? 0.85 : 0.92), align: "center", bold: true)
         }
 
-        let yaw = p * 2.0 * Double.pi
-        let pitch = 0.38 + 0.16 * sin(p * 2.0 * Double.pi)
-        let cosY = cos(yaw), sinY = sin(yaw)
-        let cosP = cos(pitch), sinP = sin(pitch)
-
-        let projected: [(pt: CGPoint, z: Double)] = baseVerts.map { v in
-            let x1 = v.x * cosY + v.z * sinY
-            let z1 = -v.x * sinY + v.z * cosY
-            let y2 = v.y * cosP - z1 * sinP
-            let z2 = v.y * sinP + z1 * cosP
-            let scale = 96.0 / (3.4 - z2 * 0.45) * 3.1
-            return (CGPoint(x: cx + CGFloat(x1 * scale), y: cy + CGFloat(y2 * scale)), z2)
-        }
-
-        let sortedFaces = faces.sorted { a, b in
-            let za = a.0.reduce(0.0) { $0 + projected[$1].z } / Double(a.0.count)
-            let zb = b.0.reduce(0.0) { $0 + projected[$1].z } / Double(b.0.count)
-            return za < zb
-        }
-
-        for (indices, fCol) in sortedFaces {
-            let avgZ = indices.reduce(0.0) { $0 + projected[$1].z } / Double(indices.count)
-            let isFront = avgZ > -0.15
+        if let mImg = mascotImg {
+            let bobY = CGFloat(sin(p * 2.0 * Double.pi) * 4.5)
+            let mascotSize: CGFloat = 286
+            let mascotRect = CGRect(x: cx - mascotSize / 2, y: cy - mascotSize / 2 + bobY, width: mascotSize, height: mascotSize)
             ctx.saveGState()
-            ctx.beginPath()
-            ctx.move(to: projected[indices[0]].pt)
-            ctx.addLine(to: projected[indices[1]].pt)
-            ctx.addLine(to: projected[indices[2]].pt)
-            ctx.closePath()
-            ctx.setFillColor(color(fCol, alpha: isFront ? 0.24 : 0.08))
-            ctx.fillPath()
-
-            ctx.beginPath()
-            ctx.move(to: projected[indices[0]].pt)
-            ctx.addLine(to: projected[indices[1]].pt)
-            ctx.addLine(to: projected[indices[2]].pt)
-            ctx.closePath()
-            ctx.setStrokeColor(color(fCol, alpha: isFront ? 0.95 : 0.3))
-            ctx.setLineWidth(isFront ? 2.2 : 1.0)
-            ctx.strokePath()
+            ctx.translateBy(x: 0, y: mascotRect.origin.y + mascotRect.height)
+            ctx.scaleBy(x: 1, y: -1)
+            ctx.draw(mImg, in: CGRect(x: mascotRect.origin.x, y: 0, width: mascotRect.width, height: mascotRect.height))
             ctx.restoreGState()
-        }
-
-        for (idx, pv) in projected.enumerated() {
-            let r: CGFloat = pv.z > 0 ? 5.0 : 3.5
-            let nCol: UInt32 = idx == 0 ? 0x58A6FF : (idx == 5 ? 0xF78166 : 0x39D353)
-            ctx.setFillColor(color(nCol, alpha: 0.35))
-            ctx.fillEllipse(in: CGRect(x: pv.pt.x - r * 1.8, y: pv.pt.y - r * 1.8, width: r * 3.6, height: r * 3.6))
-            ctx.setFillColor(color(t.textPrimary))
-            ctx.fillEllipse(in: CGRect(x: pv.pt.x - r, y: pv.pt.y - r, width: r * 2, height: r * 2))
         }
 
         ctx.restoreGState()
