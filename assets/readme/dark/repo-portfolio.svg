@@ -2,11 +2,11 @@
   <title id="title">Portfolio · Web Platform</title>
   <desc id="desc">Tactile papercraft engineering showcase with a 3D origami hero, Gemini chat integration, and an MCP server.</desc>
   <defs>
-    <clipPath id="clip-portfolio">
+    <clipPath id="clip-portfolio-dark">
       <rect x="2" y="2" width="576" height="180" rx="16"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#clip-portfolio)">
+  <g clip-path="url(#clip-portfolio-dark)">
     <rect x="2" y="2" width="576" height="180" rx="16" fill="#0D1117"/>
     <rect x="2" y="2" width="576" height="5" fill="#58A6FF"/>
   </g>

@@ -317,17 +317,64 @@ func saveOptimizedGIF(frames: [RenderedFrame], width: Int, height: Int, url: URL
 // =========================================================================
 // 1. HERO GIF
 // =========================================================================
+struct ThemePalette {
+    let isDark: Bool
+    let bg: UInt32
+    let surface: UInt32
+    let surfaceAlt: UInt32
+    let border: UInt32
+    let gridDot: UInt32
+    let textPrimary: UInt32
+    let textBody: UInt32
+    let textMuted: UInt32
+    let blue: UInt32
+    let green: UInt32
+    let purple: UInt32
+    let orange: UInt32
+    let coral: UInt32
+    let snakeGreens: [UInt32]
+}
+
+func loadTheme(mode: String) -> ThemePalette {
+    let themes = config["themes"] as? [String: Any] ?? [:]
+    let raw = themes[mode] as? [String: Any] ?? [:]
+    let isDark = (mode == "dark")
+    let rawGreens = raw["snakeGreens"] as? [String] ?? []
+    let defaultGreens: [UInt32] = isDark
+        ? [0x161B22, 0x0E4429, 0x006D32, 0x26A641, 0x39D353]
+        : [0xEBEDF0, 0x9BE9A8, 0x40C463, 0x30A14E, 0x216E39]
+    let greens = rawGreens.count >= 5 ? rawGreens.map { parseHex($0) } : defaultGreens
+    return ThemePalette(
+        isDark: isDark,
+        bg: parseHex(raw["bg"] as? String ?? (isDark ? "#0D1117" : "#F7F4EE")),
+        surface: parseHex(raw["surface"] as? String ?? (isDark ? "#161B22" : "#FFFFFF")),
+        surfaceAlt: parseHex(raw["surfaceAlt"] as? String ?? (isDark ? "#1B2436" : "#EFF6FF")),
+        border: parseHex(raw["border"] as? String ?? (isDark ? "#30363D" : "#DCD5C9")),
+        gridDot: parseHex(raw["gridDot"] as? String ?? (isDark ? "#30363D" : "#CBD5E1")),
+        textPrimary: parseHex(raw["textPrimary"] as? String ?? (isDark ? "#F0F6FC" : "#18181B")),
+        textBody: parseHex(raw["textBody"] as? String ?? (isDark ? "#C9D1D9" : "#3F3F46")),
+        textMuted: parseHex(raw["textMuted"] as? String ?? (isDark ? "#8B949E" : "#52525B")),
+        blue: parseHex(raw["blue"] as? String ?? (isDark ? "#58A6FF" : "#2563EB")),
+        green: parseHex(raw["green"] as? String ?? (isDark ? "#39D353" : "#059669")),
+        purple: parseHex(raw["purple"] as? String ?? (isDark ? "#A371F7" : "#7C3AED")),
+        orange: parseHex(raw["orange"] as? String ?? (isDark ? "#F0883E" : "#D97706")),
+        coral: parseHex(raw["coral"] as? String ?? (isDark ? "#FF5E4F" : "#EA580C")),
+        snakeGreens: greens
+    )
+}
+
 struct Vec3 { var x: Double; var y: Double; var z: Double }
 
-func renderHeroGIF() {
+func renderHeroGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
     let heroCfg = config["hero"] as? [String: Any] ?? [:]
     let promptStr = heroCfg["prompt"] as? String ?? "~/altajvirani"
     let headline = heroCfg["headline"] as? String ?? "Hey, I'm Altaj Virani"
     let subtitle = heroCfg["subtitle"] as? String ?? ""
     let rawLines = heroCfg["promptLines"] as? [[String: Any]] ?? []
+    let colorKey = t.isDark ? "colorDark" : "colorLight"
     let lines: [(String, UInt32)] = rawLines.isEmpty
-        ? [("building with MCP, Microsoft Foundry & FastAPI", 0x58A6FF)]
-        : rawLines.map { ($0["text"] as? String ?? "", parseHex($0["color"] as? String ?? "#58A6FF")) }
+        ? [("building with MCP, Microsoft Foundry & FastAPI", t.blue)]
+        : rawLines.map { ($0["text"] as? String ?? "", parseHex(($0[colorKey] ?? $0["color"]) as? String ?? "#58A6FF")) }
 
     let W = 1200, H = 340
     let framesPerLine = 20
@@ -356,18 +403,18 @@ func renderHeroGIF() {
         addRoundedPath(ctx, rect: cardRect, radius: 22)
         ctx.clip()
 
-        ctx.setFillColor(color(0x0D1117))
+        ctx.setFillColor(color(t.bg))
         ctx.fill(cardRect)
 
         for gy in stride(from: 24, to: H - 16, by: 28) {
             for gx in stride(from: 24, to: W - 16, by: 28) {
-                ctx.setFillColor(color(0x30363D, alpha: 0.65))
+                ctx.setFillColor(color(t.gridDot, alpha: t.isDark ? 0.65 : 0.75))
                 ctx.fillEllipse(in: CGRect(x: CGFloat(gx), y: CGFloat(gy), width: 2, height: 2))
             }
         }
 
-        drawText(ctx, promptStr, x: 58, y: 66, size: 18, mono: true, color: color(0x39D353), bold: true)
-        drawText(ctx, headline, x: 58, y: 138, size: 54, mono: false, color: color(0xF0F6FC), bold: true)
+        drawText(ctx, promptStr, x: 58, y: 66, size: 18, mono: true, color: color(t.green), bold: true)
+        drawText(ctx, headline, x: 58, y: 138, size: 54, mono: false, color: color(t.textPrimary), bold: true)
 
         let curIdx = (f / framesPerLine) % lines.count
         let nextIdx = (curIdx + 1) % lines.count
@@ -378,14 +425,14 @@ func renderHeroGIF() {
             : 0.0
 
         let cmdBox = CGRect(x: 58, y: 168, width: 656, height: 54)
-        fillRoundedRect(ctx, rect: cmdBox, radius: 12, fill: color(0x161B22), stroke: color(0x30363D), lineWidth: 1.5)
+        fillRoundedRect(ctx, rect: cmdBox, radius: 12, fill: color(t.surface), stroke: color(t.border), lineWidth: 1.5)
         ctx.saveGState()
         addRoundedPath(ctx, rect: cmdBox, radius: 12)
         ctx.clip()
 
         let drawLine: (Int, CGFloat) -> Void = { idx, yOff in
             let (txt, col) = lines[idx]
-            drawText(ctx, ">", x: 80, y: 201 + yOff, size: 18.5, mono: true, color: color(0x39D353), bold: true)
+            drawText(ctx, ">", x: 80, y: 201 + yOff, size: 18.5, mono: true, color: color(t.green), bold: true)
             drawText(ctx, txt, x: 102, y: 201 + yOff, size: 17, mono: true, color: color(col), bold: true)
         }
         if slideT == 0 {
@@ -396,23 +443,23 @@ func renderHeroGIF() {
         }
         ctx.restoreGState()
 
-        drawText(ctx, subtitle, x: 58, y: 278, size: 16, mono: true, color: color(0x8B949E), bold: true)
+        drawText(ctx, subtitle, x: 58, y: 278, size: 16, mono: true, color: color(t.textMuted), bold: true)
 
         let cx: CGFloat = 965, cy: CGFloat = 170
-        ctx.setFillColor(color(0x58A6FF, alpha: 0.07))
+        ctx.setFillColor(color(t.blue, alpha: t.isDark ? 0.07 : 0.09))
         ctx.fillEllipse(in: CGRect(x: cx - 135, y: cy - 135, width: 270, height: 270))
-        ctx.setFillColor(color(0xA371F7, alpha: 0.06))
+        ctx.setFillColor(color(t.purple, alpha: t.isDark ? 0.06 : 0.08))
         ctx.fillEllipse(in: CGRect(x: cx - 90, y: cy - 90, width: 180, height: 180))
 
         let glyphs: [(String, Double, UInt32)] = [
-            ("< />", 0.0, 0x58A6FF), ("{ }", Double.pi * 0.5, 0x39D353),
-            ("λ", Double.pi, 0xA371F7), ("//", Double.pi * 1.5, 0xF78166),
+            ("< />", 0.0, t.blue), ("{ }", Double.pi * 0.5, t.green),
+            ("λ", Double.pi, t.purple), ("//", Double.pi * 1.5, t.coral),
         ]
         for (gStr, offset, gCol) in glyphs {
             let ang = p * 2.0 * Double.pi + offset
             let gx = cx + CGFloat(cos(ang) * 158.0)
             let gy = cy + CGFloat(sin(ang) * 114.0)
-            drawText(ctx, gStr, x: gx, y: gy, size: 15, mono: true, color: color(gCol, alpha: 0.78), align: "center", bold: true)
+            drawText(ctx, gStr, x: gx, y: gy, size: 15, mono: true, color: color(gCol, alpha: t.isDark ? 0.78 : 0.88), align: "center", bold: true)
         }
 
         let yaw = p * 2.0 * Double.pi
@@ -463,32 +510,33 @@ func renderHeroGIF() {
             let nCol: UInt32 = idx == 0 ? 0x58A6FF : (idx == 5 ? 0xF78166 : 0x39D353)
             ctx.setFillColor(color(nCol, alpha: 0.35))
             ctx.fillEllipse(in: CGRect(x: pv.pt.x - r * 1.8, y: pv.pt.y - r * 1.8, width: r * 3.6, height: r * 3.6))
-            ctx.setFillColor(color(0xF0F6FC))
+            ctx.setFillColor(color(t.textPrimary))
             ctx.fillEllipse(in: CGRect(x: pv.pt.x - r, y: pv.pt.y - r, width: r * 2, height: r * 2))
         }
 
         ctx.restoreGState()
         addRoundedPath(ctx, rect: cardRect, radius: 22)
-        ctx.setStrokeColor(color(0x30363D))
+        ctx.setStrokeColor(color(t.border))
         ctx.setLineWidth(2.0)
         ctx.strokePath()
 
         frames.append(makeRenderedFrame(ctx: ctx))
     }
 
-    saveOptimizedGIF(frames: frames, width: W, height: H, url: outDir.appendingPathComponent("hero.gif"), baseDelayCs: baseDelayCs)
+    saveOptimizedGIF(frames: frames, width: W, height: H, url: modeOutDir.appendingPathComponent("hero.gif"), baseDelayCs: baseDelayCs)
 }
 
 // =========================================================================
 // 2. AGENT ECOSYSTEM RADAR GIF
 // =========================================================================
-func renderAgentRadarGIF() {
+func renderAgentRadarGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
     let aiCfg = config["aiEcosystem"] as? [String: Any] ?? [:]
     let titleText = aiCfg["title"] as? String ?? "AI & AGENT ECOSYSTEM"
     let rawItems = aiCfg["items"] as? [[String: Any]] ?? []
+    let colorKey = t.isDark ? "colorDark" : "colorLight"
     let items: [(label: String, col: UInt32)] = rawItems.isEmpty
-        ? [("MCP", 0x58A6FF)]
-        : rawItems.map { ($0["label"] as? String ?? "", parseHex($0["color"] as? String ?? "#58A6FF")) }
+        ? [("MCP", t.blue)]
+        : rawItems.map { ($0["label"] as? String ?? "", parseHex(($0[colorKey] ?? $0["color"]) as? String ?? "#58A6FF")) }
 
     let W = 580, H = 192
     let framesPerItem = 8
@@ -505,11 +553,11 @@ func renderAgentRadarGIF() {
         addRoundedPath(ctx, rect: cardRect, radius: 18)
         ctx.clip()
 
-        ctx.setFillColor(color(0x0D1117))
+        ctx.setFillColor(color(t.bg))
         ctx.fill(cardRect)
 
         ctx.saveGState()
-        ctx.setStrokeColor(color(0x30363D, alpha: 0.35))
+        ctx.setStrokeColor(color(t.gridDot, alpha: t.isDark ? 0.35 : 0.45))
         ctx.setLineWidth(1.0)
         for gx in stride(from: 24, to: W, by: 24) {
             ctx.move(to: CGPoint(x: gx, y: 0)); ctx.addLine(to: CGPoint(x: gx, y: H))
@@ -523,10 +571,10 @@ func renderAgentRadarGIF() {
         ctx.setFillColor(color(items[activeIdx].col))
         ctx.fill(CGRect(x: 2, y: 2, width: 6, height: CGFloat(H - 4)))
 
-        fillRoundedRect(ctx, rect: CGRect(x: 26, y: 20, width: 220, height: 28), radius: 14, fill: color(0x161B22), stroke: color(0x30363D), lineWidth: 1.2)
+        fillRoundedRect(ctx, rect: CGRect(x: 26, y: 20, width: 220, height: 28), radius: 14, fill: color(t.surface), stroke: color(t.border), lineWidth: 1.2)
         ctx.setFillColor(color(items[activeIdx].col))
         ctx.fillEllipse(in: CGRect(x: 38, y: 29.5, width: 9, height: 9))
-        drawText(ctx, titleText, x: 54, y: 39, size: 12.5, mono: true, color: color(0xC9D1D9), bold: true)
+        drawText(ctx, titleText, x: 54, y: 39, size: 12.5, mono: true, color: color(t.textBody), bold: true)
 
         drawText(ctx, items[activeIdx].label, x: 552, y: 39, size: 13.5, mono: true, color: color(items[activeIdx].col), align: "right", bold: true)
 
@@ -549,8 +597,8 @@ func renderAgentRadarGIF() {
                 ctx,
                 rect: CGRect(x: px, y: py, width: pillW, height: pillH),
                 radius: 10,
-                fill: color(isLit ? 0x1B2436 : 0x161B22),
-                stroke: color(isLit ? item.col : 0x30363D),
+                fill: color(isLit ? t.surfaceAlt : t.surface),
+                stroke: color(isLit ? item.col : t.border),
                 lineWidth: isLit ? 2.0 : 1.2
             )
 
@@ -559,29 +607,29 @@ func renderAgentRadarGIF() {
 
             let words = item.label.split(separator: " ").map(String.init)
             if words.count == 2 && item.label.count > 12 {
-                drawText(ctx, words[0], x: px + pillW / 2, y: py + 20, size: 12, mono: true, color: color(isLit ? 0xF0F6FC : 0xC9D1D9), align: "center", bold: true)
-                drawText(ctx, words[1], x: px + pillW / 2, y: py + 36, size: 12, mono: true, color: color(isLit ? item.col : 0x8B949E), align: "center", bold: true)
+                drawText(ctx, words[0], x: px + pillW / 2, y: py + 20, size: 12, mono: true, color: color(isLit ? t.textPrimary : t.textBody), align: "center", bold: true)
+                drawText(ctx, words[1], x: px + pillW / 2, y: py + 36, size: 12, mono: true, color: color(isLit ? item.col : t.textMuted), align: "center", bold: true)
             } else {
-                drawText(ctx, item.label, x: px + pillW / 2, y: py + 28, size: 12.5, mono: true, color: color(isLit ? 0xF0F6FC : 0xC9D1D9), align: "center", bold: true)
+                drawText(ctx, item.label, x: px + pillW / 2, y: py + 28, size: 12.5, mono: true, color: color(isLit ? t.textPrimary : t.textBody), align: "center", bold: true)
             }
         }
 
         ctx.restoreGState()
         addRoundedPath(ctx, rect: cardRect, radius: 18)
-        ctx.setStrokeColor(color(0x30363D))
+        ctx.setStrokeColor(color(t.border))
         ctx.setLineWidth(2.0)
         ctx.strokePath()
 
         frames.append(makeRenderedFrame(ctx: ctx))
     }
 
-    saveOptimizedGIF(frames: frames, width: W, height: H, url: outDir.appendingPathComponent("agent-radar.gif"), baseDelayCs: baseDelayCs)
+    saveOptimizedGIF(frames: frames, width: W, height: H, url: modeOutDir.appendingPathComponent("agent-radar.gif"), baseDelayCs: baseDelayCs)
 }
 
 // =========================================================================
 // 3. CODER DESK GIF
 // =========================================================================
-func renderCoderDeskGIF() {
+func renderCoderDeskGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
     let deskCfg = config["coderDesk"] as? [String: Any] ?? [:]
     let fileLabel = deskCfg["fileLabel"] as? String ?? "mcp_server.py"
     let termCmd = deskCfg["terminalCmd"] as? String ?? "$ uvicorn mcp:app"
@@ -612,7 +660,7 @@ func renderCoderDeskGIF() {
         addRoundedPath(ctx, rect: cardRect, radius: 18)
         ctx.clip()
 
-        ctx.setFillColor(color(0x0D1117))
+        ctx.setFillColor(color(t.bg))
         ctx.fill(cardRect)
 
         let stars: [(CGFloat, CGFloat, Double)] = [
@@ -620,24 +668,24 @@ func renderCoderDeskGIF() {
         ]
         for (sx, sy, phase) in stars {
             let alpha = 0.35 + 0.55 * (0.5 + 0.5 * sin(p * 2.0 * Double.pi + phase))
-            ctx.setFillColor(color(0xA5D6FF, alpha: alpha))
+            ctx.setFillColor(color(t.isDark ? 0xA5D6FF : t.blue, alpha: alpha))
             ctx.fillEllipse(in: CGRect(x: sx, y: sy, width: 3.5, height: 3.5))
         }
 
-        ctx.setFillColor(color(0x2563EB, alpha: 0.12))
+        ctx.setFillColor(color(t.blue, alpha: t.isDark ? 0.12 : 0.08))
         ctx.fillEllipse(in: CGRect(x: 34, y: 24, width: 320, height: 220))
 
-        ctx.setFillColor(color(0x161B22))
+        ctx.setFillColor(color(t.isDark ? 0x161B22 : 0xEAE4DA))
         ctx.fill(CGRect(x: 0, y: 266, width: CGFloat(W), height: 64))
-        ctx.setFillColor(color(0x30363D))
+        ctx.setFillColor(color(t.border))
         ctx.fill(CGRect(x: 0, y: 266, width: CGFloat(W), height: 2))
 
-        ctx.setFillColor(color(0x21262D))
+        ctx.setFillColor(color(t.isDark ? 0x21262D : 0x475569))
         ctx.fill(CGRect(x: 168, y: 230, width: 32, height: 38))
-        fillRoundedRect(ctx, rect: CGRect(x: 135, y: 260, width: 98, height: 10), radius: 5, fill: color(0x30363D))
+        fillRoundedRect(ctx, rect: CGRect(x: 135, y: 260, width: 98, height: 10), radius: 5, fill: color(t.isDark ? 0x30363D : 0x64748B))
 
         let monRect = CGRect(x: 32, y: 40, width: 304, height: 194)
-        fillRoundedRect(ctx, rect: monRect, radius: 14, fill: color(0x161B22), stroke: color(0x30363D), lineWidth: 2.5)
+        fillRoundedRect(ctx, rect: monRect, radius: 14, fill: color(0x161B22), stroke: color(t.isDark ? 0x30363D : 0x475569), lineWidth: 2.5)
         let scrRect = CGRect(x: 42, y: 50, width: 284, height: 170)
         fillRoundedRect(ctx, rect: scrRect, radius: 8, fill: color(0x090D16))
 
@@ -726,7 +774,7 @@ func renderCoderDeskGIF() {
             let sxBase = mx + 12 + CGFloat(sIdx) * 10
             let phase = p * 2.0 * Double.pi + Double(sIdx) * 2.1
             ctx.saveGState()
-            ctx.setStrokeColor(color(0xC9D1D9, alpha: 0.52))
+            ctx.setStrokeColor(color(t.isDark ? 0xC9D1D9 : 0x64748B, alpha: 0.52))
             ctx.setLineWidth(2.4)
             ctx.setLineCap(.round)
             ctx.beginPath()
@@ -741,24 +789,24 @@ func renderCoderDeskGIF() {
             ctx.restoreGState()
         }
 
-        drawText(ctx, caption, x: 230, y: 312, size: 12.5, mono: true, color: color(0x8B949E), align: "center", bold: true)
+        drawText(ctx, caption, x: 230, y: 312, size: 12.5, mono: true, color: color(t.textMuted), align: "center", bold: true)
 
         ctx.restoreGState()
         addRoundedPath(ctx, rect: cardRect, radius: 18)
-        ctx.setStrokeColor(color(0x30363D))
+        ctx.setStrokeColor(color(t.border))
         ctx.setLineWidth(2.0)
         ctx.strokePath()
 
         frames.append(makeRenderedFrame(ctx: ctx))
     }
 
-    saveOptimizedGIF(frames: frames, width: W, height: H, url: outDir.appendingPathComponent("coder-desk.gif"), baseDelayCs: baseDelayCs)
+    saveOptimizedGIF(frames: frames, width: W, height: H, url: modeOutDir.appendingPathComponent("coder-desk.gif"), baseDelayCs: baseDelayCs)
 }
 
 // =========================================================================
 // 4. CONTRIBUTION SNAKE GIF
 // =========================================================================
-func renderSnakeGIF() {
+func renderSnakeGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
     let snakeCfg = config["snake"] as? [String: Any] ?? [:]
     let leftTitle = snakeCfg["title"] as? String ?? "// contribution-snake.exe"
     let rightSub = snakeCfg["subtitle"] as? String ?? "commit · push · repeat"
@@ -777,7 +825,7 @@ func renderSnakeGIF() {
         else { for c in stride(from: cols - 1, through: 0, by: -1) { path.append((c, r)) } }
     }
     let totalCells = path.count
-    let greens: [UInt32] = [0x161B22, 0x0E4429, 0x006D32, 0x26A641, 0x39D353]
+    let greens: [UInt32] = t.snakeGreens
     var cellLevel = [[Int]](repeating: [Int](repeating: 0, count: cols), count: rows)
     for r in 0..<rows {
         for c in 0..<cols {
@@ -803,11 +851,11 @@ func renderSnakeGIF() {
         addRoundedPath(ctx, rect: cardRect, radius: 18)
         ctx.clip()
 
-        ctx.setFillColor(color(0x0D1117))
+        ctx.setFillColor(color(t.bg))
         ctx.fill(cardRect)
 
-        drawText(ctx, leftTitle, x: startX, y: 28, size: 13.5, mono: true, color: color(0x8B949E), bold: true)
-        drawText(ctx, rightSub, x: CGFloat(W) - startX, y: 28, size: 13.5, mono: true, color: color(0x39D353), align: "right", bold: true)
+        drawText(ctx, leftTitle, x: startX, y: 28, size: 13.5, mono: true, color: color(t.textMuted), bold: true)
+        drawText(ctx, rightSub, x: CGFloat(W) - startX, y: 28, size: 13.5, mono: true, color: color(t.green), align: "right", bold: true)
 
         for pIdx in 0..<totalCells {
             let (c, r) = path[pIdx]
@@ -824,17 +872,17 @@ func renderSnakeGIF() {
             let (c, r) = path[idx]
             let tx = startX + CGFloat(c) * step
             let ty = startY + CGFloat(r) * step
-            let t = CGFloat(snakeLen - s) / CGFloat(snakeLen)
-            let pad = (1.0 - t) * 3.0
+            let frac = CGFloat(snakeLen - s) / CGFloat(snakeLen)
+            let pad = (1.0 - frac) * 3.0
             let sCol: UInt32 = s == 0 ? 0x58A6FF : (s < 4 ? 0x38BDF8 : 0xA371F7)
             fillRoundedRect(
                 ctx,
                 rect: CGRect(x: tx + pad, y: ty + pad, width: cell - pad * 2, height: cell - pad * 2),
                 radius: s == 0 ? 6 : 5,
-                fill: color(sCol, alpha: 0.45 + 0.55 * t)
+                fill: color(sCol, alpha: 0.45 + 0.55 * frac)
             )
             if s == 0 {
-                ctx.setFillColor(color(0x0D1117))
+                ctx.setFillColor(color(t.bg))
                 ctx.fillEllipse(in: CGRect(x: tx + 4.5, y: ty + 5, width: 3.5, height: 3.5))
                 ctx.fillEllipse(in: CGRect(x: tx + 10.5, y: ty + 5, width: 3.5, height: 3.5))
             }
@@ -842,20 +890,20 @@ func renderSnakeGIF() {
 
         ctx.restoreGState()
         addRoundedPath(ctx, rect: cardRect, radius: 18)
-        ctx.setStrokeColor(color(0x30363D))
+        ctx.setStrokeColor(color(t.border))
         ctx.setLineWidth(2.0)
         ctx.strokePath()
 
         frames.append(makeRenderedFrame(ctx: ctx))
     }
 
-    saveOptimizedGIF(frames: frames, width: W, height: H, url: outDir.appendingPathComponent("contrib-snake.gif"), baseDelayCs: baseDelayCs)
+    saveOptimizedGIF(frames: frames, width: W, height: H, url: modeOutDir.appendingPathComponent("contrib-snake.gif"), baseDelayCs: baseDelayCs)
 }
 
 // =========================================================================
 // 5. FOOTER GIF
 // =========================================================================
-func renderFooterGIF() {
+func renderFooterGIF(mode: String, t: ThemePalette, modeOutDir: URL) {
     let footerCfg = config["footer"] as? [String: Any] ?? [:]
     let footerText = footerCfg["text"] as? String ?? "Keep building. Stay curious."
 
@@ -873,7 +921,7 @@ func renderFooterGIF() {
         addRoundedPath(ctx, rect: cardRect, radius: 18)
         ctx.clip()
 
-        ctx.setFillColor(color(0x0D1117))
+        ctx.setFillColor(color(t.bg))
         ctx.fill(cardRect)
 
         let drawWave: (Double, Double, Double, UInt32, CGFloat) -> Void = { freq, amp, offset, hex, alpha in
@@ -903,26 +951,31 @@ func renderFooterGIF() {
             ctx.restoreGState()
         }
 
-        drawWave(2.0, 12.0, 0.0, 0x2563EB, 0.16)
-        drawWave(3.0, 9.0, 1.9, 0x39D353, 0.14)
-        drawWave(2.0, 10.0, 3.8, 0xA371F7, 0.14)
+        drawWave(2.0, 12.0, 0.0, t.blue, t.isDark ? 0.16 : 0.12)
+        drawWave(3.0, 9.0, 1.9, t.green, t.isDark ? 0.14 : 0.10)
+        drawWave(2.0, 10.0, 3.8, t.purple, t.isDark ? 0.14 : 0.10)
 
-        drawText(ctx, footerText, x: 600, y: 44, size: 17.5, mono: true, color: color(0xE6EDF3), align: "center", bold: true)
+        drawText(ctx, footerText, x: 600, y: 44, size: 17.5, mono: true, color: color(t.textPrimary), align: "center", bold: true)
 
         ctx.restoreGState()
         addRoundedPath(ctx, rect: cardRect, radius: 18)
-        ctx.setStrokeColor(color(0x30363D))
+        ctx.setStrokeColor(color(t.border))
         ctx.setLineWidth(2.0)
         ctx.strokePath()
 
         frames.append(makeRenderedFrame(ctx: ctx))
     }
 
-    saveOptimizedGIF(frames: frames, width: W, height: H, url: outDir.appendingPathComponent("footer.gif"), baseDelayCs: baseDelayCs)
+    saveOptimizedGIF(frames: frames, width: W, height: H, url: modeOutDir.appendingPathComponent("footer.gif"), baseDelayCs: baseDelayCs)
 }
 
-if onlyTarget == "all" || onlyTarget == "hero" { renderHeroGIF() }
-if onlyTarget == "all" || onlyTarget == "radar" { renderAgentRadarGIF() }
-if onlyTarget == "all" || onlyTarget == "desk" { renderCoderDeskGIF() }
-if onlyTarget == "all" || onlyTarget == "snake" { renderSnakeGIF() }
-if onlyTarget == "all" || onlyTarget == "footer" { renderFooterGIF() }
+for mode in ["dark", "light"] {
+    let modeOutDir = outDir.appendingPathComponent(mode)
+    try? FileManager.default.createDirectory(at: modeOutDir, withIntermediateDirectories: true)
+    let t = loadTheme(mode: mode)
+    if onlyTarget == "all" || onlyTarget == "hero" { renderHeroGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
+    if onlyTarget == "all" || onlyTarget == "radar" { renderAgentRadarGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
+    if onlyTarget == "all" || onlyTarget == "desk" { renderCoderDeskGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
+    if onlyTarget == "all" || onlyTarget == "snake" { renderSnakeGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
+    if onlyTarget == "all" || onlyTarget == "footer" { renderFooterGIF(mode: mode, t: t, modeOutDir: modeOutDir) }
+}

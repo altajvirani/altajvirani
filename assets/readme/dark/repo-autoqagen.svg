@@ -2,11 +2,11 @@
   <title id="title">AutoQAGen · IEEE ICSCSS &#x27;23</title>
   <desc id="desc">T5 + NER + Sense2Vec pipeline for QA &amp; distractor synthesis, evaluated against SQuAD baselines with BERT scoring.</desc>
   <defs>
-    <clipPath id="clip-autoqagen">
+    <clipPath id="clip-autoqagen-dark">
       <rect x="2" y="2" width="576" height="180" rx="16"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#clip-autoqagen)">
+  <g clip-path="url(#clip-autoqagen-dark)">
     <rect x="2" y="2" width="576" height="180" rx="16" fill="#0D1117"/>
     <rect x="2" y="2" width="576" height="5" fill="#39D353"/>
   </g>

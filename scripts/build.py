@@ -60,14 +60,21 @@ def clean_orphans(config: dict, assets_dir: Path) -> None:
         if sec.get("enabled", True) and sec.get("type") == "cards"
         for card in sec.get("cards", [])
     }
-    for path in assets_dir.glob("repo-*.svg"):
-        if path.name not in expected_repos:
-            path.unlink()
-            print(f"Removed orphaned {path.name}")
-    for path in assets_dir.glob("card-*.svg"):
-        if path.name not in expected_cards:
-            path.unlink()
-            print(f"Removed orphaned {path.name}")
+    for mode in ("dark", "light"):
+        mode_dir = assets_dir / mode
+        if not mode_dir.is_dir():
+            continue
+        for path in mode_dir.glob("repo-*.svg"):
+            if path.name not in expected_repos:
+                path.unlink()
+                print(f"Removed orphaned {mode}/{path.name}")
+        for path in mode_dir.glob("card-*.svg"):
+            if path.name not in expected_cards:
+                path.unlink()
+                print(f"Removed orphaned {mode}/{path.name}")
+    for legacy in list(assets_dir.glob("*.svg")) + list(assets_dir.glob("*.gif")):
+        legacy.unlink()
+        print(f"Removed legacy flat asset {legacy.name}")
 
 
 def main() -> int:
@@ -80,8 +87,8 @@ def main() -> int:
     icons_dir = ROOT / "src" / "icons"
 
     svgs = generate_all_svgs(config, assets_dir)
-    stack_svg = generate_tech_stack_svg(config, icons_dir, assets_dir)
-    print(f"Generated {len(svgs) + 1} SVGs in {assets_dir.relative_to(ROOT)}")
+    stack_svgs = generate_tech_stack_svg(config, icons_dir, assets_dir)
+    print(f"Generated {len(svgs) + len(stack_svgs)} SVGs in {assets_dir.relative_to(ROOT)}/{{dark,light}}")
 
     if args.clean:
         clean_orphans(config, assets_dir)

@@ -2,16 +2,16 @@
   <title id="title">Current Role: Software Engineer at LTM (Microsoft Business Unit)</title>
   <desc id="desc">Current Role: Software Engineer at LTM (Microsoft Business Unit) in Mumbai, India</desc>
   <defs>
-    <clipPath id="clip-role">
+    <clipPath id="clip-role-dark">
       <rect x="2" y="2" width="576" height="188" rx="18"/>
     </clipPath>
-    <pattern id="role-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#30363D" stroke-opacity="0.4" stroke-width="1"/>
+    <pattern id="role-grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#30363D" stroke-opacity="0.45" stroke-width="1"/>
     </pattern>
   </defs>
-  <g clip-path="url(#clip-role)">
+  <g clip-path="url(#clip-role-dark)">
     <rect x="2" y="2" width="576" height="188" rx="18" fill="#0D1117"/>
-    <rect x="2" y="2" width="576" height="188" rx="18" fill="url(#role-grid)"/>
+    <rect x="2" y="2" width="576" height="188" rx="18" fill="url(#role-grid-dark)"/>
     <rect x="2" y="2" width="6" height="188" fill="#FF5E4F"/>
   </g>
   <rect x="2" y="2" width="576" height="188" rx="18" fill="none" stroke="#30363D" stroke-width="2"/>

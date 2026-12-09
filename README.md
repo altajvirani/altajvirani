@@ -3,7 +3,11 @@
 <div align="center">
 
 <a href="https://github.com/altajvirani">
-  <img src="./assets/readme/hero.gif" width="100%" alt="Hey, I&#x27;m Altaj Virani: Software Engineer at LTM (Microsoft Business Unit) building with MCP, Microsoft Foundry, FastAPI, GitHub Copilot, Copilot Studio, and Azure" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/hero.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/hero.gif" />
+    <img src="./assets/readme/dark/hero.gif" width="100%" alt="Hey, I&#x27;m Altaj Virani: Software Engineer at LTM (Microsoft Business Unit) building with MCP, Microsoft Foundry, FastAPI, GitHub Copilot, Copilot Studio, and Azure" />
+  </picture>
 </a>
 
 <br /><br />
@@ -14,16 +18,30 @@
 [![Stack Overflow](https://img.shields.io/badge/Stack_Overflow-Altaj-F58025?style=for-the-badge&logo=stackoverflow&logoColor=white)](https://stackoverflow.com/users/10182929/altaj-virani)
 [![Email](https://img.shields.io/badge/Email-altajatwork%40gmail.com-EA580C?style=for-the-badge&logo=gmail&logoColor=white)](mailto:altajatwork@gmail.com)
 
+<sub><a href="#what-im-into">What I&#x27;m Into</a> · <a href="#projects--research">Projects &amp; Research</a> · <a href="#tech-stack">Tech Stack</a> · <a href="./config/profile.json">Config Source</a></sub>
+
 <br />
 
-<img src="./assets/readme/role-card.svg" width="49%" alt="Current Role: Software Engineer at LTM (Microsoft Business Unit) in Mumbai, India" />
-<img src="./assets/readme/agent-radar.gif" width="49%" alt="AI and Agent Ecosystem: MCP, Microsoft Foundry, GitHub Copilot, Copilot Studio, M365 Copilot, Power Automate, FastAPI, and Azure" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/role-card.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/role-card.svg" />
+  <img src="./assets/readme/dark/role-card.svg" width="49%" alt="Current Role: Software Engineer at LTM (Microsoft Business Unit) in Mumbai, India" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/agent-radar.gif" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/agent-radar.gif" />
+  <img src="./assets/readme/dark/agent-radar.gif" width="49%" alt="AI and Agent Ecosystem: MCP, Microsoft Foundry, GitHub Copilot, Copilot Studio, M365 Copilot, Power Automate, FastAPI, and Azure" />
+</picture>
 
 </div>
 
 ---
 
-<img align="right" width="320" src="./assets/readme/coder-desk.gif" alt="Animated developer desk with scrolling mcp_server.py code, blinking mini desk-bot, terminal prompt, and steaming coffee" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/coder-desk.gif" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/coder-desk.gif" />
+  <img align="right" src="./assets/readme/dark/coder-desk.gif" width="320" alt="Animated developer desk with scrolling mcp_server.py code, blinking mini desk-bot, terminal prompt, and steaming coffee" />
+</picture>
 
 ### What I'm Into
 
@@ -34,21 +52,64 @@
 
 <br clear="right" />
 
+> [!TIP]
+> This profile README is compiled declaratively from [`config/profile.json`](./config/profile.json) using modular Python SVG builders, Swift CoreGraphics GIF renderers, and GitHub Actions.
+
 ---
 
 <p align="center">
-  <img src="./assets/readme/contrib-snake.gif" width="100%" alt="Animated GitHub contribution snake gliding across green tiles" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/contrib-snake.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/contrib-snake.gif" />
+    <img src="./assets/readme/dark/contrib-snake.gif" width="100%" alt="Animated GitHub contribution snake gliding across green tiles" />
+  </picture>
 </p>
 
 ### Projects & Research
 
 <p align="center">
-  <a href="https://github.com/altajvirani/Portfolio"><img src="./assets/readme/repo-portfolio.svg" width="49%" alt="Portfolio: Tactile papercraft engineering showcase with 3D origami hero, Gemini chat, and MCP server" /></a>
-  <a href="https://github.com/altajvirani/SnapWright"><img src="./assets/readme/repo-snapwright.svg" width="49%" alt="SnapWright: Open-source VS Code extension automating Page Object scaffolding and singleton PageFactory patterns" /></a>
-  <a href="https://github.com/altajvirani/AutoQAGen"><img src="./assets/readme/repo-autoqagen.svg" width="49%" alt="AutoQAGen: T5, NER, Sense2Vec QA synthesis pipeline and IEEE ICSCSS 2023 paper" /></a>
-  <a href="https://github.com/altajvirani/AutoQA"><img src="./assets/readme/repo-autoqa.svg" width="49%" alt="AutoQA: Offline TF-IDF document Q&amp;A desktop engine with Govt. Copyright" /></a>
-  <a href="https://github.com/altajvirani/Nivesh"><img src="./assets/readme/repo-nivesh.svg" width="49%" alt="Nivesh: Startup crowdfunding mobile app" /></a>
-  <a href="https://github.com/altajvirani/YouTubeLikeVideoSegments"><img src="./assets/readme/repo-segments.svg" width="49%" alt="YouTubeLikeVideoSegments: Custom Video.js player with chapter markers and seekbar tooltips" /></a>
+  <a href="https://github.com/altajvirani/Portfolio">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-portfolio.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-portfolio.svg" />
+      <img src="./assets/readme/dark/repo-portfolio.svg" width="49%" alt="Portfolio: Tactile papercraft engineering showcase with 3D origami hero, Gemini chat, and MCP server" />
+    </picture>
+  </a>
+  <a href="https://github.com/altajvirani/SnapWright">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-snapwright.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-snapwright.svg" />
+      <img src="./assets/readme/dark/repo-snapwright.svg" width="49%" alt="SnapWright: Open-source VS Code extension automating Page Object scaffolding and singleton PageFactory patterns" />
+    </picture>
+  </a>
+  <a href="https://github.com/altajvirani/AutoQAGen">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-autoqagen.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-autoqagen.svg" />
+      <img src="./assets/readme/dark/repo-autoqagen.svg" width="49%" alt="AutoQAGen: T5, NER, Sense2Vec QA synthesis pipeline and IEEE ICSCSS 2023 paper" />
+    </picture>
+  </a>
+  <a href="https://github.com/altajvirani/AutoQA">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-autoqa.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-autoqa.svg" />
+      <img src="./assets/readme/dark/repo-autoqa.svg" width="49%" alt="AutoQA: Offline TF-IDF document Q&amp;A desktop engine with Govt. Copyright" />
+    </picture>
+  </a>
+  <a href="https://github.com/altajvirani/Nivesh">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-nivesh.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-nivesh.svg" />
+      <img src="./assets/readme/dark/repo-nivesh.svg" width="49%" alt="Nivesh: Startup crowdfunding mobile app" />
+    </picture>
+  </a>
+  <a href="https://github.com/altajvirani/YouTubeLikeVideoSegments">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/repo-segments.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/repo-segments.svg" />
+      <img src="./assets/readme/dark/repo-segments.svg" width="49%" alt="YouTubeLikeVideoSegments: Custom Video.js player with chapter markers and seekbar tooltips" />
+    </picture>
+  </a>
 </p>
 
 <p align="center">
@@ -60,11 +121,21 @@
 ### Tech Stack
 
 <p align="center">
-  <img src="./assets/readme/tech-stack.svg" width="100%" alt="Tech stack: MCP, MS Foundry, GH Copilot, Copilot Studio, M365 Copilot, Power Automate, FastAPI, Azure, Python, TypeScript, JavaScript, C#, .NET, React, Next.js, Tailwind, Node.js, Flask, Docker, PostgreSQL, MySQL, MongoDB, Firebase, PowerShell, Git, GitHub, VS Code" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/tech-stack.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/tech-stack.svg" />
+    <img src="./assets/readme/dark/tech-stack.svg" width="100%" alt="Tech stack: MCP, MS Foundry, GH Copilot, Copilot Studio, M365 Copilot, Power Automate, FastAPI, Azure, Python, TypeScript, JavaScript, C#, .NET, React, Next.js, Tailwind, Node.js, Flask, Docker, PostgreSQL, MySQL, MongoDB, Firebase, PowerShell, Git, GitHub, VS Code" />
+  </picture>
 </p>
 
 ---
 
 <p align="center">
-  <img src="./assets/readme/footer.gif" width="100%" alt="Keep building. Stay curious." />
+  <a href="./config/profile.json">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/footer.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/footer.gif" />
+    <img src="./assets/readme/dark/footer.gif" width="100%" alt="Keep building. Stay curious.  ·  compiled from config/profile.json" />
+  </picture>
+  </a>
 </p>

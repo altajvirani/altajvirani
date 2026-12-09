@@ -10,6 +10,7 @@ from pathlib import Path
 
 MARKDOWN_IMAGE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)(?:\s+[^)]*)?\)")
 HTML_IMAGE = re.compile(r"<img\b[^>]*\bsrc=[\"']([^\"']+)[\"'][^>]*>", re.I)
+HTML_SOURCE = re.compile(r"<source\b[^>]*\bsrcset=[\"']([^\"']+)[\"'][^>]*>", re.I)
 HTML_ALT = re.compile(r"\balt=[\"']([^\"']*)[\"']", re.I)
 UNSAFE_SVG_TAGS = {"script", "foreignObject"}
 
@@ -57,6 +58,11 @@ def main() -> int:
     sources = MARKDOWN_IMAGE.findall(text)
     html_tags = re.findall(r"<img\b[^>]*>", text, flags=re.I)
     sources.extend(HTML_IMAGE.findall(text))
+    for srcset in HTML_SOURCE.findall(text):
+        for candidate in srcset.split(","):
+            url = candidate.strip().split()[0]
+            if url:
+                sources.append(url)
 
     warnings: list[str] = []
     for tag in html_tags:

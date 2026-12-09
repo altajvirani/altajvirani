@@ -4,48 +4,79 @@
     "outputReadme": "README.md",
     "assetsDir": "assets/readme"
   },
-  "theme": {
-    "bg": "#0D1117",
-    "surface": "#161B22",
-    "tileBg": "#242938",
-    "border": "#30363D",
-    "textPrimary": "#F0F6FC",
-    "textBody": "#C9D1D9",
-    "textMuted": "#8B949E",
-    "blue": "#58A6FF",
-    "green": "#39D353",
-    "purple": "#A371F7",
-    "lavender": "#D2A8FF",
-    "orange": "#F0883E",
-    "coral": "#FF5E4F",
-    "salmon": "#FF7B72",
-    "fontSans": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
-    "fontMono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+  "themes": {
+    "dark": {
+      "bg": "#0D1117",
+      "surface": "#161B22",
+      "surfaceAlt": "#1B2436",
+      "tileBg": "#242938",
+      "border": "#30363D",
+      "gridDot": "#30363D",
+      "textPrimary": "#F0F6FC",
+      "textBody": "#C9D1D9",
+      "textMuted": "#8B949E",
+      "blue": "#58A6FF",
+      "green": "#39D353",
+      "purple": "#A371F7",
+      "lavender": "#D2A8FF",
+      "orange": "#F0883E",
+      "coral": "#FF5E4F",
+      "salmon": "#FF7B72",
+      "snakeEmpty": "#161B22",
+      "snakeGreens": ["#161B22", "#0E4429", "#006D32", "#26A641", "#39D353"],
+      "fontSans": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+      "fontMono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    },
+    "light": {
+      "bg": "#F7F4EE",
+      "surface": "#FFFFFF",
+      "surfaceAlt": "#EFF6FF",
+      "tileBg": "#242938",
+      "border": "#DCD5C9",
+      "gridDot": "#CBD5E1",
+      "textPrimary": "#18181B",
+      "textBody": "#3F3F46",
+      "textMuted": "#52525B",
+      "blue": "#2563EB",
+      "green": "#059669",
+      "purple": "#7C3AED",
+      "lavender": "#6D28D9",
+      "orange": "#D97706",
+      "coral": "#EA580C",
+      "salmon": "#EA580C",
+      "snakeEmpty": "#EBEDF0",
+      "snakeGreens": ["#EBEDF0", "#9BE9A8", "#40C463", "#30A14E", "#216E39"],
+      "fontSans": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+      "fontMono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    }
   },
   "hero": {
     "prompt": "~/altajvirani",
     "headline": "Hey, I'm Altaj Virani",
     "subtitle": "Software Engineer @ LTM (MSBU)  ·  Mumbai, India",
     "url": "https://github.com/altajvirani",
-    "image": "./assets/readme/hero.gif",
-    "fallbackSvg": "./assets/readme/hero.svg",
+    "themedImage": "hero.gif",
     "alt": "Hey, I'm Altaj Virani: Software Engineer at LTM (Microsoft Business Unit) building with MCP, Microsoft Foundry, FastAPI, GitHub Copilot, Copilot Studio, and Azure",
     "promptLines": [
       {
         "text": "building with MCP, Microsoft Foundry & FastAPI",
-        "color": "#58A6FF"
+        "colorDark": "#58A6FF",
+        "colorLight": "#2563EB"
       },
       {
         "text": "crafting agents in GitHub Copilot & Copilot Studio",
-        "color": "#39D353"
+        "colorDark": "#39D353",
+        "colorLight": "#059669"
       },
       {
         "text": "writing Python, TypeScript, C# & .NET",
-        "color": "#A371F7"
+        "colorDark": "#A371F7",
+        "colorLight": "#7C3AED"
       },
       {
         "text": "engineering cloud systems on Microsoft Azure",
-        "color": "#F78166"
+        "colorDark": "#F78166",
+        "colorLight": "#D97706"
       }
     ]
   },
@@ -91,8 +122,14 @@
       "url": "mailto:altajatwork@gmail.com"
     }
   ],
+  "quickNav": [
+    { "label": "What I'm Into", "href": "#what-im-into" },
+    { "label": "Projects & Research", "href": "#projects--research" },
+    { "label": "Tech Stack", "href": "#tech-stack" },
+    { "label": "Config Source", "href": "./config/profile.json" }
+  ],
   "roleCard": {
-    "image": "./assets/readme/role-card.svg",
+    "themedImage": "role-card.svg",
     "badge": "CURRENT ROLE",
     "location": "Mumbai, India",
     "title": "Software Engineer",
@@ -101,41 +138,25 @@
     "accentRail": "#FF5E4F",
     "alt": "Current Role: Software Engineer at LTM (Microsoft Business Unit) in Mumbai, India",
     "tags": [
-      {
-        "label": "Azure AI",
-        "border": "#1F6FEB",
-        "color": "#58A6FF"
-      },
-      {
-        "label": "Agentic / MCP",
-        "border": "#238636",
-        "color": "#39D353"
-      },
-      {
-        "label": ".NET & FastAPI",
-        "border": "#8957E5",
-        "color": "#D2A8FF"
-      },
-      {
-        "label": "Copilots",
-        "border": "#D29922",
-        "color": "#F0883E"
-      }
+      { "label": "Azure AI", "borderDark": "#1F6FEB", "colorDark": "#58A6FF", "borderLight": "#BFDBFE", "colorLight": "#1D4ED8" },
+      { "label": "Agentic / MCP", "borderDark": "#238636", "colorDark": "#39D353", "borderLight": "#A7F3D0", "colorLight": "#047857" },
+      { "label": ".NET & FastAPI", "borderDark": "#8957E5", "colorDark": "#D2A8FF", "borderLight": "#DDD6FE", "colorLight": "#6D28D9" },
+      { "label": "Copilots", "borderDark": "#D29922", "colorDark": "#F0883E", "borderLight": "#FCD34D", "colorLight": "#B45309" }
     ]
   },
   "aiEcosystem": {
     "title": "AI & AGENT ECOSYSTEM",
-    "image": "./assets/readme/agent-radar.gif",
+    "themedImage": "agent-radar.gif",
     "alt": "AI and Agent Ecosystem: MCP, Microsoft Foundry, GitHub Copilot, Copilot Studio, M365 Copilot, Power Automate, FastAPI, and Azure",
     "items": [
-      { "label": "MCP", "color": "#58A6FF" },
-      { "label": "Microsoft Foundry", "color": "#39D353" },
-      { "label": "GitHub Copilot", "color": "#A371F7" },
-      { "label": "Copilot Studio", "color": "#38BDF8" },
-      { "label": "M365 Copilot", "color": "#F78166" },
-      { "label": "Power Automate", "color": "#3FB950" },
-      { "label": "FastAPI", "color": "#2DD4BF" },
-      { "label": "Azure", "color": "#60A5FA" }
+      { "label": "MCP", "colorDark": "#58A6FF", "colorLight": "#2563EB" },
+      { "label": "Microsoft Foundry", "colorDark": "#39D353", "colorLight": "#059669" },
+      { "label": "GitHub Copilot", "colorDark": "#A371F7", "colorLight": "#7C3AED" },
+      { "label": "Copilot Studio", "colorDark": "#38BDF8", "colorLight": "#0284C7" },
+      { "label": "M365 Copilot", "colorDark": "#F78166", "colorLight": "#EA580C" },
+      { "label": "Power Automate", "colorDark": "#3FB950", "colorLight": "#16A34A" },
+      { "label": "FastAPI", "colorDark": "#2DD4BF", "colorLight": "#0D9488" },
+      { "label": "Azure", "colorDark": "#60A5FA", "colorLight": "#1D4ED8" }
     ]
   },
   "projects": [
@@ -160,7 +181,7 @@
       "desc2": "and singleton PageFactory patterns with smart AST imports.",
       "lang": "TypeScript · VS Code API",
       "langColor": "#3178C6",
-      "accent": "#D2A8FF",
+      "accent": "#A371F7",
       "alt": "SnapWright: Open-source VS Code extension automating Page Object scaffolding and singleton PageFactory patterns"
     },
     {
@@ -196,7 +217,7 @@
       "desc2": "with campaign progress views and milestone tracking.",
       "lang": "Android · Firebase · REST",
       "langColor": "#3FB950",
-      "accent": "#A371F7",
+      "accent": "#8B5CF6",
       "alt": "Nivesh: Startup crowdfunding mobile app"
     },
     {
@@ -208,14 +229,15 @@
       "desc2": "markers, seekbar hover tooltips, and time intervals.",
       "lang": "JavaScript · Video.js",
       "langColor": "#F1E05A",
-      "accent": "#58A6FF",
+      "accent": "#2563EB",
       "alt": "YouTubeLikeVideoSegments: Custom Video.js player with chapter markers and seekbar tooltips"
     }
   ],
   "techStack": [
     {
       "title": "AI, COPILOTS & CLOUD",
-      "accent": "#58A6FF",
+      "accentDark": "#58A6FF",
+      "accentLight": "#2563EB",
       "items": [
         { "icon": "mcp", "label": "MCP", "source": "custom", "monoFill": "#F0F6FC" },
         { "icon": "foundry", "label": "MS Foundry", "source": "custom" },
@@ -229,7 +251,8 @@
     },
     {
       "title": "LANGUAGES & FRAMEWORKS",
-      "accent": "#39D353",
+      "accentDark": "#39D353",
+      "accentLight": "#059669",
       "items": [
         { "icon": "py", "label": "Python", "source": "skillicons" },
         { "icon": "ts", "label": "TypeScript", "source": "skillicons" },
@@ -245,7 +268,8 @@
     },
     {
       "title": "INFRASTRUCTURE, DATA & TOOLS",
-      "accent": "#A371F7",
+      "accentDark": "#A371F7",
+      "accentLight": "#7C3AED",
       "items": [
         { "icon": "docker", "label": "Docker", "source": "skillicons" },
         { "icon": "postgres", "label": "PostgreSQL", "source": "skillicons" },
@@ -269,9 +293,9 @@
     "subtitle": "commit · push · repeat"
   },
   "footer": {
-    "text": "Keep building. Stay curious.",
-    "image": "./assets/readme/footer.gif",
-    "fallbackSvg": "./assets/readme/footer.svg"
+    "text": "Keep building. Stay curious.  ·  compiled from config/profile.json",
+    "themedImage": "footer.gif",
+    "url": "./config/profile.json"
   },
   "sections": [
     {
@@ -287,7 +311,7 @@
       "dividerBefore": true,
       "heading": "What I'm Into",
       "sideImage": {
-        "src": "./assets/readme/coder-desk.gif",
+        "themedImage": "coder-desk.gif",
         "align": "right",
         "width": 320,
         "alt": "Animated developer desk with scrolling mcp_server.py code, blinking mini desk-bot, terminal prompt, and steaming coffee"
@@ -309,14 +333,18 @@
           "label": "Developer Tooling & Web",
           "text": "Crafting **TypeScript**, **React**, and **Next.js** interfaces alongside **VS Code** extensions."
         }
-      ]
+      ],
+      "admonition": {
+        "kind": "TIP",
+        "body": "This profile README is compiled declaratively from [`config/profile.json`](./config/profile.json) using modular Python SVG builders, Swift CoreGraphics GIF renderers, and GitHub Actions."
+      }
     },
     {
       "id": "contrib-snake",
       "type": "media_banner",
       "enabled": true,
       "dividerBefore": true,
-      "image": "./assets/readme/contrib-snake.gif",
+      "themedImage": "contrib-snake.gif",
       "width": "100%",
       "alt": "Animated GitHub contribution snake gliding across green tiles"
     },
@@ -328,18 +356,9 @@
       "heading": "Projects & Research",
       "moreLinksLabel": "More on GitHub:",
       "moreLinks": [
-        {
-          "label": "CRMDashboard",
-          "url": "https://github.com/altajvirani/CRMDashboard"
-        },
-        {
-          "label": "NextJS-ToDo",
-          "url": "https://github.com/altajvirani/NextJS-ToDo"
-        },
-        {
-          "label": "All repositories →",
-          "url": "https://github.com/altajvirani?tab=repositories"
-        }
+        { "label": "CRMDashboard", "url": "https://github.com/altajvirani/CRMDashboard" },
+        { "label": "NextJS-ToDo", "url": "https://github.com/altajvirani/NextJS-ToDo" },
+        { "label": "All repositories →", "url": "https://github.com/altajvirani?tab=repositories" }
       ]
     },
     {
@@ -348,15 +367,16 @@
       "enabled": true,
       "dividerBefore": true,
       "heading": "Tech Stack",
-      "image": "./assets/readme/tech-stack.svg"
+      "themedImage": "tech-stack.svg"
     },
     {
       "id": "footer",
       "type": "media_banner",
       "enabled": true,
       "dividerBefore": true,
-      "image": "./assets/readme/footer.gif",
+      "themedImage": "footer.gif",
       "width": "100%",
+      "url": "./config/profile.json",
       "altFrom": "footer.text"
     }
   ]

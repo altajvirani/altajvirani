@@ -2,12 +2,12 @@
   <title id="title">Hey, I&#x27;m Altaj Virani · Software Engineer @ LTM (MSBU)  ·  Mumbai, India</title>
   <desc id="desc">Hey, I&#x27;m Altaj Virani: Software Engineer at LTM (Microsoft Business Unit) building with MCP, Microsoft Foundry, FastAPI, GitHub Copilot, Copilot Studio, and Azure</desc>
   <defs>
-    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <pattern id="dot-grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="1" fill="#30363D"/>
     </pattern>
   </defs>
   <rect x="2" y="2" width="1196" height="336" rx="22" fill="#0D1117" stroke="#30363D" stroke-width="2"/>
-  <rect x="2" y="2" width="1196" height="336" rx="22" fill="url(#dot-grid)"/>
+  <rect x="2" y="2" width="1196" height="336" rx="22" fill="url(#dot-grid-dark)"/>
 
   <text x="58" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#39D353">~/altajvirani</text>
   <text x="58" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="54" font-weight="800" fill="#F0F6FC">Hey, I&#x27;m Altaj Virani</text>
@@ -22,6 +22,6 @@
     <circle cx="0" cy="-92" r="5" fill="#58A6FF"/>
     <circle cx="84" cy="-12" r="5" fill="#39D353"/>
     <circle cx="-84" cy="-12" r="5" fill="#A371F7"/>
-    <circle cx="0" cy="80" r="5" fill="#F78166"/>
+    <circle cx="0" cy="80" r="5" fill="#FF5E4F"/>
   </g>
 </svg>

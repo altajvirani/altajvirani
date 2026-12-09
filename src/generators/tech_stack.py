@@ -61,67 +61,78 @@ def _load_tile(item: Dict[str, Any], idx: int, icons_dir: Path, tile_bg: str) ->
     )
 
 
-def generate_tech_stack_svg(config: Dict[str, Any], icons_dir: Path, out_dir: Path) -> Path:
-    theme = get_theme(config)
-    mono = theme["fontMono"]
+def generate_tech_stack_svg(config: Dict[str, Any], icons_dir: Path, assets_root: Path) -> List[Path]:
     rows: List[Dict[str, Any]] = config.get("techStack", [])
+    written: List[Path] = []
 
-    width = 1200
-    tile_px = 62.0
-    scale = tile_px / 256.0
-    top_pad = 30
-    row_pitch = 144
-    height = max(180, top_pad + len(rows) * row_pitch - 16)
+    for mode in ("dark", "light"):
+        theme = get_theme(config, mode)
+        mono = theme["fontMono"]
 
-    body: List[str] = []
-    all_labels: List[str] = []
-    global_idx = 0
+        width = 1200
+        tile_px = 62.0
+        scale = tile_px / 256.0
+        top_pad = 30
+        row_pitch = 144
+        height = max(180, top_pad + len(rows) * row_pitch - 16)
 
-    for row_idx, row in enumerate(rows):
-        ry = top_pad + row_idx * row_pitch
-        items: List[Dict[str, Any]] = row.get("items", [])
-        if not items:
-            continue
+        body: List[str] = []
+        all_labels: List[str] = []
+        global_idx = 0
 
-        body.append(
-            f'<text x="600" y="{ry + 14}" text-anchor="middle" font-family="{mono}" '
-            f'font-size="13.5" font-weight="700" letter-spacing="1.4" fill="{esc(row.get("accent", theme["blue"]))}">'
-            f'{esc(row["title"])}</text>'
-        )
+        for row_idx, row in enumerate(rows):
+            ry = top_pad + row_idx * row_pitch
+            items: List[Dict[str, Any]] = row.get("items", [])
+            if not items:
+                continue
 
-        n = len(items)
-        step = 132 if n <= 8 else (112 if n == 9 else max(84, min(104, int(1060 / max(1, n - 1)))))
-        total_w = (n - 1) * step + tile_px
-        x0 = (width - total_w) / 2.0
-        ty = ry + 28
+            accent_key = "accentDark" if mode == "dark" else "accentLight"
+            accent = row.get(accent_key, row.get("accent", theme["blue"]))
 
-        for col_idx, item in enumerate(items):
-            ix = x0 + col_idx * step
-            tile_svg = _load_tile(item, global_idx, icons_dir, theme["tileBg"])
-            global_idx += 1
-            all_labels.append(item["label"])
-            body.append(f'<g transform="translate({ix:.1f}, {ty:.1f}) scale({scale:.5})">')
-            body.append(tile_svg)
-            body.append("</g>")
             body.append(
-                f'<text x="{ix + tile_px / 2:.1f}" y="{ty + tile_px + 20:.1f}" text-anchor="middle" '
-                f'font-family="{mono}" font-size="12.5" font-weight="600" fill="{theme["textBody"]}">'
-                f'{esc(item["label"])}</text>'
+                f'<text x="600" y="{ry + 14}" text-anchor="middle" font-family="{mono}" '
+                f'font-size="13.5" font-weight="700" letter-spacing="1.4" fill="{esc(accent)}">'
+                f'{esc(row["title"])}</text>'
             )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
+            n = len(items)
+            step = 132 if n <= 8 else (112 if n == 9 else max(84, min(104, int(1060 / max(1, n - 1)))))
+            total_w = (n - 1) * step + tile_px
+            x0 = (width - total_w) / 2.0
+            ty = ry + 28
+
+            for col_idx, item in enumerate(items):
+                ix = x0 + col_idx * step
+                tile_svg = _load_tile(item, global_idx, icons_dir, theme["tileBg"])
+                global_idx += 1
+                all_labels.append(item["label"])
+                body.append(f'<g transform="translate({ix:.1f}, {ty:.1f}) scale({scale:.5})">')
+                body.append(tile_svg)
+                body.append("</g>")
+                body.append(
+                    f'<text x="{ix + tile_px / 2:.1f}" y="{ty + tile_px + 20:.1f}" text-anchor="middle" '
+                    f'font-family="{mono}" font-size="12.5" font-weight="600" fill="{theme["textBody"]}">'
+                    f'{esc(item["label"])}</text>'
+                )
+
+        pattern_id = f"stack-grid-{mode}"
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">Tech Stack</title>
   <desc id="desc">Unified icon board covering {esc(", ".join(all_labels))}.</desc>
   <defs>
-    <pattern id="stack-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+    <pattern id="{pattern_id}" width="28" height="28" patternUnits="userSpaceOnUse">
       <circle cx="14" cy="14" r="1" fill="{theme["border"]}"/>
     </pattern>
   </defs>
   <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="22" fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-width="2"/>
-  <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="22" fill="url(#stack-grid)"/>
+  <rect x="2" y="2" width="{width - 4}" height="{height - 4}" rx="22" fill="url(#{pattern_id})"/>
   {chr(10).join(body)}
 </svg>
 '''
-    out = out_dir / "tech-stack.svg"
-    out.write_text(svg, encoding="utf-8")
-    return out
+        out_dir = assets_root / mode
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out = out_dir / "tech-stack.svg"
+        out.write_text(svg, encoding="utf-8")
+        written.append(out)
+
+    return written
