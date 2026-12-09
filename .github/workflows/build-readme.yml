@@ -1,0 +1,40 @@
+name: Build Profile README
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "config/profile.json"
+      - "src/sections/**"
+      - "src/icons/**"
+      - "src/generators/**/*.py"
+      - "scripts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build README & SVGs and audit
+        run: python3 scripts/build.py --clean
+
+      - name: Commit generated outputs if changed
+        run: |
+          if [ -n "$(git status --porcelain README.md assets/readme/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md assets/readme/
+            git commit -m "chore: rebuild README and SVG assets from config"
+            git push
+          fi

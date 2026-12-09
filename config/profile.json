@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "username": "altajvirani",
+    "outputReadme": "README.md",
+    "assetsDir": "assets/readme"
+  },
+  "theme": {
+    "bg": "#0D1117",
+    "surface": "#161B22",
+    "tileBg": "#242938",
+    "border": "#30363D",
+    "textPrimary": "#F0F6FC",
+    "textBody": "#C9D1D9",
+    "textMuted": "#8B949E",
+    "blue": "#58A6FF",
+    "green": "#39D353",
+    "purple": "#A371F7",
+    "lavender": "#D2A8FF",
+    "orange": "#F0883E",
+    "coral": "#FF5E4F",
+    "salmon": "#FF7B72",
+    "fontSans": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+    "fontMono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+  },
+  "hero": {
+    "prompt": "~/altajvirani",
+    "headline": "Hey, I'm Altaj Virani",
+    "subtitle": "Software Engineer @ LTM (MSBU)  ·  Mumbai, India",
+    "url": "https://github.com/altajvirani",
+    "image": "./assets/readme/hero.gif",
+    "fallbackSvg": "./assets/readme/hero.svg",
+    "alt": "Hey, I'm Altaj Virani: Software Engineer at LTM (Microsoft Business Unit) building with MCP, Microsoft Foundry, FastAPI, GitHub Copilot, Copilot Studio, and Azure",
+    "promptLines": [
+      {
+        "text": "building with MCP, Microsoft Foundry & FastAPI",
+        "color": "#58A6FF"
+      },
+      {
+        "text": "crafting agents in GitHub Copilot & Copilot Studio",
+        "color": "#39D353"
+      },
+      {
+        "text": "writing Python, TypeScript, C# & .NET",
+        "color": "#A371F7"
+      },
+      {
+        "text": "engineering cloud systems on Microsoft Azure",
+        "color": "#F78166"
+      }
+    ]
+  },
+  "socials": [
+    {
+      "label": "Website",
+      "value": "altajvirani.vercel.app",
+      "color": "0D1117",
+      "logo": "vercel",
+      "logoColor": "white",
+      "url": "https://altajvirani.vercel.app"
+    },
+    {
+      "label": "LinkedIn",
+      "value": "altajvirani",
+      "color": "0A66C2",
+      "logo": "linkedin",
+      "logoColor": "white",
+      "url": "https://www.linkedin.com/in/altajvirani/"
+    },
+    {
+      "label": "X",
+      "value": "@AltajVirani",
+      "color": "0D1117",
+      "logo": "x",
+      "logoColor": "white",
+      "url": "https://x.com/AltajVirani"
+    },
+    {
+      "label": "Stack Overflow",
+      "value": "Altaj",
+      "color": "F58025",
+      "logo": "stackoverflow",
+      "logoColor": "white",
+      "url": "https://stackoverflow.com/users/10182929/altaj-virani"
+    },
+    {
+      "label": "Email",
+      "value": "altajatwork@gmail.com",
+      "color": "EA580C",
+      "logo": "gmail",
+      "logoColor": "white",
+      "url": "mailto:altajatwork@gmail.com"
+    }
+  ],
+  "roleCard": {
+    "image": "./assets/readme/role-card.svg",
+    "badge": "CURRENT ROLE",
+    "location": "Mumbai, India",
+    "title": "Software Engineer",
+    "company": "LTM",
+    "unit": "Microsoft Business Unit",
+    "accentRail": "#FF5E4F",
+    "alt": "Current Role: Software Engineer at LTM (Microsoft Business Unit) in Mumbai, India",
+    "tags": [
+      {
+        "label": "Azure AI",
+        "border": "#1F6FEB",
+        "color": "#58A6FF"
+      },
+      {
+        "label": "Agentic / MCP",
+        "border": "#238636",
+        "color": "#39D353"
+      },
+      {
+        "label": ".NET & FastAPI",
+        "border": "#8957E5",
+        "color": "#D2A8FF"
+      },
+      {
+        "label": "Copilots",
+        "border": "#D29922",
+        "color": "#F0883E"
+      }
+    ]
+  },
+  "aiEcosystem": {
+    "title": "AI & AGENT ECOSYSTEM",
+    "image": "./assets/readme/agent-radar.gif",
+    "alt": "AI and Agent Ecosystem: MCP, Microsoft Foundry, GitHub Copilot, Copilot Studio, M365 Copilot, Power Automate, FastAPI, and Azure",
+    "items": [
+      { "label": "MCP", "color": "#58A6FF" },
+      { "label": "Microsoft Foundry", "color": "#39D353" },
+      { "label": "GitHub Copilot", "color": "#A371F7" },
+      { "label": "Copilot Studio", "color": "#38BDF8" },
+      { "label": "M365 Copilot", "color": "#F78166" },
+      { "label": "Power Automate", "color": "#3FB950" },
+      { "label": "FastAPI", "color": "#2DD4BF" },
+      { "label": "Azure", "color": "#60A5FA" }
+    ]
+  },
+  "projects": [
+    {
+      "id": "portfolio",
+      "name": "Portfolio",
+      "url": "https://github.com/altajvirani/Portfolio",
+      "tag": "Web Platform",
+      "desc1": "Tactile papercraft engineering showcase with a 3D origami",
+      "desc2": "hero, Gemini chat integration, and an MCP server.",
+      "lang": "TypeScript · React 19",
+      "langColor": "#3178C6",
+      "accent": "#58A6FF",
+      "alt": "Portfolio: Tactile papercraft engineering showcase with 3D origami hero, Gemini chat, and MCP server"
+    },
+    {
+      "id": "snapwright",
+      "name": "SnapWright",
+      "url": "https://github.com/altajvirani/SnapWright",
+      "tag": "VS Code Extension",
+      "desc1": "Open-source IDE extension automating Page Object scaffolding",
+      "desc2": "and singleton PageFactory patterns with smart AST imports.",
+      "lang": "TypeScript · VS Code API",
+      "langColor": "#3178C6",
+      "accent": "#D2A8FF",
+      "alt": "SnapWright: Open-source VS Code extension automating Page Object scaffolding and singleton PageFactory patterns"
+    },
+    {
+      "id": "autoqagen",
+      "name": "AutoQAGen",
+      "url": "https://github.com/altajvirani/AutoQAGen",
+      "tag": "IEEE ICSCSS '23",
+      "desc1": "T5 + NER + Sense2Vec pipeline for QA & distractor synthesis,",
+      "desc2": "evaluated against SQuAD baselines with BERT scoring.",
+      "lang": "Python · Flask · React",
+      "langColor": "#3572A5",
+      "accent": "#39D353",
+      "alt": "AutoQAGen: T5, NER, Sense2Vec QA synthesis pipeline and IEEE ICSCSS 2023 paper"
+    },
+    {
+      "id": "autoqa",
+      "name": "AutoQA",
+      "url": "https://github.com/altajvirani/AutoQA",
+      "tag": "Govt. Copyright",
+      "desc1": "Offline document Q&A desktop engine built with TF-IDF",
+      "desc2": "cosine similarity, NLTK, KivyMD, and Pyttsx3 speech output.",
+      "lang": "Python · Scikit-learn",
+      "langColor": "#3572A5",
+      "accent": "#F0883E",
+      "alt": "AutoQA: Offline TF-IDF document Q&A desktop engine with Govt. Copyright"
+    },
+    {
+      "id": "nivesh",
+      "name": "Nivesh",
+      "url": "https://github.com/altajvirani/Nivesh",
+      "tag": "Mobile Fintech",
+      "desc1": "Startup crowdfunding & micro-investment mobile platform",
+      "desc2": "with campaign progress views and milestone tracking.",
+      "lang": "Android · Firebase · REST",
+      "langColor": "#3FB950",
+      "accent": "#A371F7",
+      "alt": "Nivesh: Startup crowdfunding mobile app"
+    },
+    {
+      "id": "segments",
+      "name": "YouTubeLikeVideoSegments",
+      "url": "https://github.com/altajvirani/YouTubeLikeVideoSegments",
+      "tag": "Web Video UI",
+      "desc1": "Customizable Video.js player featuring segmented chapter",
+      "desc2": "markers, seekbar hover tooltips, and time intervals.",
+      "lang": "JavaScript · Video.js",
+      "langColor": "#F1E05A",
+      "accent": "#58A6FF",
+      "alt": "YouTubeLikeVideoSegments: Custom Video.js player with chapter markers and seekbar tooltips"
+    }
+  ],
+  "techStack": [
+    {
+      "title": "AI, COPILOTS & CLOUD",
+      "accent": "#58A6FF",
+      "items": [
+        { "icon": "mcp", "label": "MCP", "source": "custom", "monoFill": "#F0F6FC" },
+        { "icon": "foundry", "label": "MS Foundry", "source": "custom" },
+        { "icon": "ghcopilot", "label": "GH Copilot", "source": "custom", "monoFill": "#F0F6FC" },
+        { "icon": "copilotstudio", "label": "Copilot Studio", "source": "custom" },
+        { "icon": "m365copilot", "label": "M365 Copilot", "source": "custom" },
+        { "icon": "powerautomate", "label": "Power Automate", "source": "custom", "gradient": ["#38BDF8", "#0066FF"] },
+        { "icon": "fastapi", "label": "FastAPI", "source": "skillicons" },
+        { "icon": "azure", "label": "Azure", "source": "skillicons" }
+      ]
+    },
+    {
+      "title": "LANGUAGES & FRAMEWORKS",
+      "accent": "#39D353",
+      "items": [
+        { "icon": "py", "label": "Python", "source": "skillicons" },
+        { "icon": "ts", "label": "TypeScript", "source": "skillicons" },
+        { "icon": "js", "label": "JavaScript", "source": "skillicons" },
+        { "icon": "cs", "label": "C#", "source": "skillicons" },
+        { "icon": "dotnet", "label": ".NET", "source": "skillicons" },
+        { "icon": "react", "label": "React", "source": "skillicons" },
+        { "icon": "nextjs", "label": "Next.js", "source": "skillicons" },
+        { "icon": "tailwind", "label": "Tailwind", "source": "skillicons" },
+        { "icon": "nodejs", "label": "Node.js", "source": "skillicons" },
+        { "icon": "flask", "label": "Flask", "source": "skillicons" }
+      ]
+    },
+    {
+      "title": "INFRASTRUCTURE, DATA & TOOLS",
+      "accent": "#A371F7",
+      "items": [
+        { "icon": "docker", "label": "Docker", "source": "skillicons" },
+        { "icon": "postgres", "label": "PostgreSQL", "source": "skillicons" },
+        { "icon": "mysql", "label": "MySQL", "source": "skillicons" },
+        { "icon": "mongodb", "label": "MongoDB", "source": "skillicons" },
+        { "icon": "firebase", "label": "Firebase", "source": "skillicons" },
+        { "icon": "powershell", "label": "PowerShell", "source": "skillicons" },
+        { "icon": "git", "label": "Git", "source": "skillicons" },
+        { "icon": "github", "label": "GitHub", "source": "skillicons" },
+        { "icon": "vscode", "label": "VS Code", "source": "skillicons" }
+      ]
+    }
+  ],
+  "coderDesk": {
+    "terminalCmd": "$ uvicorn mcp:app",
+    "fileLabel": "mcp_server.py",
+    "caption": "code · agents · caffeine"
+  },
+  "snake": {
+    "title": "// contribution-snake.exe",
+    "subtitle": "commit · push · repeat"
+  },
+  "footer": {
+    "text": "Keep building. Stay curious.",
+    "image": "./assets/readme/footer.gif",
+    "fallbackSvg": "./assets/readme/footer.svg"
+  },
+  "sections": [
+    {
+      "id": "masthead",
+      "type": "hero_masthead",
+      "enabled": true,
+      "dividerBefore": false
+    },
+    {
+      "id": "what-im-into",
+      "type": "split_bullets",
+      "enabled": true,
+      "dividerBefore": true,
+      "heading": "What I'm Into",
+      "sideImage": {
+        "src": "./assets/readme/coder-desk.gif",
+        "align": "right",
+        "width": 320,
+        "alt": "Animated developer desk with scrolling mcp_server.py code, blinking mini desk-bot, terminal prompt, and steaming coffee"
+      },
+      "bullets": [
+        {
+          "label": "Agentic AI & Copilots",
+          "text": "Building workflows, toolkits, and **MCP** servers across **Microsoft Foundry**, **GitHub Copilot**, **Copilot Studio**, **M365 Copilot**, and **Power Automate**."
+        },
+        {
+          "label": "Cloud & Backend APIs",
+          "text": "Writing **Python** (**FastAPI**, **Flask**) and **C# / .NET** services running on **Microsoft Azure** and **Docker**."
+        },
+        {
+          "label": "NLP & Applied AI",
+          "text": "Experimenting with **RAG**, vector search, and transformer pipelines (**T5**, **BERT**)."
+        },
+        {
+          "label": "Developer Tooling & Web",
+          "text": "Crafting **TypeScript**, **React**, and **Next.js** interfaces alongside **VS Code** extensions."
+        }
+      ]
+    },
+    {
+      "id": "contrib-snake",
+      "type": "media_banner",
+      "enabled": true,
+      "dividerBefore": true,
+      "image": "./assets/readme/contrib-snake.gif",
+      "width": "100%",
+      "alt": "Animated GitHub contribution snake gliding across green tiles"
+    },
+    {
+      "id": "projects",
+      "type": "project_grid",
+      "enabled": true,
+      "dividerBefore": false,
+      "heading": "Projects & Research",
+      "moreLinksLabel": "More on GitHub:",
+      "moreLinks": [
+        {
+          "label": "CRMDashboard",
+          "url": "https://github.com/altajvirani/CRMDashboard"
+        },
+        {
+          "label": "NextJS-ToDo",
+          "url": "https://github.com/altajvirani/NextJS-ToDo"
+        },
+        {
+          "label": "All repositories →",
+          "url": "https://github.com/altajvirani?tab=repositories"
+        }
+      ]
+    },
+    {
+      "id": "tech-stack",
+      "type": "tech_stack",
+      "enabled": true,
+      "dividerBefore": true,
+      "heading": "Tech Stack",
+      "image": "./assets/readme/tech-stack.svg"
+    },
+    {
+      "id": "footer",
+      "type": "media_banner",
+      "enabled": true,
+      "dividerBefore": true,
+      "image": "./assets/readme/footer.gif",
+      "width": "100%",
+      "altFrom": "footer.text"
+    }
+  ]
+}
