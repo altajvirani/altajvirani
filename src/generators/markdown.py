@@ -15,7 +15,7 @@ def _shield_badge(item: Dict[str, Any]) -> str:
     img_url = f"https://img.shields.io/badge/{label}-{value}-{color}?style=for-the-badge"
     if logo:
         img_url += f"&logo={quote(logo)}&logoColor={quote(logo_color)}"
-    return f'<a href="{item["url"]}" target="_blank" rel="noopener noreferrer"><img src="{img_url}" alt="{html.escape(item["label"], quote=True)}" /></a>'
+    return f'<a href="{item["url"]}"><img src="{img_url}" alt="{html.escape(item["label"], quote=True)}" /></a>'
 
 
 def _resolve_dotted(config: Dict[str, Any], dotted: str, default: str = "") -> str:
@@ -74,7 +74,7 @@ def _render_hero_masthead(config: Dict[str, Any]) -> str:
     lines = [
         '<div align="center">',
         "",
-        f'<a href="{hero["url"]}" target="_blank" rel="noopener noreferrer">',
+        f'<a href="{hero["url"]}">',
         hero_media,
         "</a>",
         "",
@@ -158,7 +158,7 @@ def _render_media_banner(sec: Dict[str, Any], config: Dict[str, Any]) -> str:
         img_tag = f'  <img src="{sec["image"]}" width="{width}" alt="{html.escape(alt, quote=True)}" />'
 
     if sec.get("url"):
-        inner = f'  <a href="{sec["url"]}" target="_blank" rel="noopener noreferrer">\n{img_tag}\n  </a>'
+        inner = f'  <a href="{sec["url"]}">\n{img_tag}\n  </a>'
     else:
         inner = img_tag
     lines = ['<p align="center">', inner, "</p>"]
@@ -213,7 +213,7 @@ def _render_cards_section(sec: Dict[str, Any], config: Dict[str, Any]) -> str:
             indent="    " if card.get("url") else "  ",
         )
         if card.get("url"):
-            lines.append(f'  <a href="{card["url"]}" target="_blank" rel="noopener noreferrer">\n{pic}\n  </a>')
+            lines.append(f'  <a href="{card["url"]}">\n{pic}\n  </a>')
         else:
             lines.append(pic)
     lines.append("</p>")

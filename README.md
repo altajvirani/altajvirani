@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<a href="https://github.com/altajvirani" target="_blank" rel="noopener noreferrer">
+<a href="https://github.com/altajvirani">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/hero.gif" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/hero.gif" />
@@ -12,11 +12,11 @@
 
 <br /><br />
 
-<a href="https://altajvirani.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Website-altajvirani.vercel.app-0D1117?style=for-the-badge&logo=vercel&logoColor=white" alt="Website" /></a>
-<a href="https://www.linkedin.com/in/altajvirani/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LinkedIn-altajvirani-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="https://x.com/AltajVirani" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/X-%40AltajVirani-0D1117?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
-<a href="https://stackoverflow.com/users/10182929/altaj-virani" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Stack_Overflow-Altaj-F58025?style=for-the-badge&logo=stackoverflow&logoColor=white" alt="Stack Overflow" /></a>
-<a href="mailto:altajatwork@gmail.com" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Email-altajatwork%40gmail.com-EA580C?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<a href="https://altajvirani.vercel.app"><img src="https://img.shields.io/badge/Website-altajvirani.vercel.app-0D1117?style=for-the-badge&logo=vercel&logoColor=white" alt="Website" /></a>
+<a href="https://www.linkedin.com/in/altajvirani/"><img src="https://img.shields.io/badge/LinkedIn-altajvirani-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="https://x.com/AltajVirani"><img src="https://img.shields.io/badge/X-%40AltajVirani-0D1117?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
+<a href="https://stackoverflow.com/users/10182929/altaj-virani"><img src="https://img.shields.io/badge/Stack_Overflow-Altaj-F58025?style=for-the-badge&logo=stackoverflow&logoColor=white" alt="Stack Overflow" /></a>
+<a href="mailto:altajatwork@gmail.com"><img src="https://img.shields.io/badge/Email-altajatwork%40gmail.com-EA580C?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 
 <sub><a href="#what-im-into">What I&#x27;m Into</a> · <a href="#certifications--learning">Certifications &amp; Learning</a> · <a href="#published-beyond-github">Published Beyond GitHub</a> · <a href="#tech-stack">Tech Stack</a></sub>
 
@@ -67,32 +67,39 @@
 ### Certifications & Learning
 
 <p align="center">
-  <a href="https://learn.microsoft.com/api/credentials/share/en-in/altajvirani/C0872E8742B2D90?sharingId=48999C5125E08B64" target="_blank" rel="noopener noreferrer">
+  <a href="https://learn.microsoft.com/api/credentials/share/en-us/AltajVirani/7D10DC82BCA29275?sharingId=48999C5125E08B64">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-certifications-ab-100.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-certifications-ab-100.svg" />
+      <img src="./assets/readme/dark/card-certifications-ab-100.svg" width="49%" alt="Microsoft Certified: Agentic AI Business Solutions Architect Expert (AB-100)" />
+    </picture>
+  </a>
+  <a href="https://learn.microsoft.com/en-in/users/altajvirani/credentials/4aadeb1f604f024">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-certifications-ai-103.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-certifications-ai-103.svg" />
+      <img src="./assets/readme/dark/card-certifications-ai-103.svg" width="49%" alt="Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)" />
+    </picture>
+  </a>
+  <a href="https://learn.microsoft.com/api/credentials/share/en-in/altajvirani/C0872E8742B2D90?sharingId=48999C5125E08B64">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-certifications-ai-900.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-certifications-ai-900.svg" />
       <img src="./assets/readme/dark/card-certifications-ai-900.svg" width="49%" alt="Microsoft Certified: Azure AI Fundamentals (AI-900)" />
     </picture>
   </a>
-  <a href="https://ude.my/UC-e65a23d5-0f7f-4f02-816e-aaf2e53c4401" target="_blank" rel="noopener noreferrer">
+  <a href="https://ude.my/UC-e65a23d5-0f7f-4f02-816e-aaf2e53c4401">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-certifications-ai-foundry.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-certifications-ai-foundry.svg" />
       <img src="./assets/readme/dark/card-certifications-ai-foundry.svg" width="49%" alt="Azure AI Studio (AI Foundry) certification" />
     </picture>
   </a>
-  <a href="https://ude.my/UC-ed09d39d-725e-474e-8f85-4b0a3b33615c/" target="_blank" rel="noopener noreferrer">
+  <a href="https://ude.my/UC-ed09d39d-725e-474e-8f85-4b0a3b33615c/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-certifications-azure-functions.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-certifications-azure-functions.svg" />
       <img src="./assets/readme/dark/card-certifications-azure-functions.svg" width="49%" alt="Azure Functions Masterclass certification" />
-    </picture>
-  </a>
-  <a href="https://drive.google.com/file/d/13Ar1FiG4B4QjiCjCQi0kefs5FlJq7o77/view" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-certifications-cs-foundations.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-certifications-cs-foundations.svg" />
-      <img src="./assets/readme/dark/card-certifications-cs-foundations.svg" width="49%" alt="B.E. and Diploma in Computer Engineering from University of Mumbai" />
     </picture>
   </a>
 </p>
@@ -102,21 +109,21 @@
 ### Published Beyond GitHub
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1lef8moQmUvzgtEttF1r9qbtEL74lxP0r/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+  <a href="https://drive.google.com/file/d/1lef8moQmUvzgtEttF1r9qbtEL74lxP0r/view?usp=sharing">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-published-ieee-icscss.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-published-ieee-icscss.svg" />
       <img src="./assets/readme/dark/card-published-ieee-icscss.svg" width="32%" alt="IEEE ICSCSS 2023 published paper on Automatic Question Answer Generation using T5 and NLP" />
     </picture>
   </a>
-  <a href="https://drive.google.com/file/d/1ae07j8Z6j2pZGD-Qdy74iskDIWAOfpcJ/view" target="_blank" rel="noopener noreferrer">
+  <a href="https://drive.google.com/file/d/1ae07j8Z6j2pZGD-Qdy74iskDIWAOfpcJ/view">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-published-govt-copyright.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-published-govt-copyright.svg" />
       <img src="./assets/readme/dark/card-published-govt-copyright.svg" width="32%" alt="Government of India approved copyright for AutoQA AI" />
     </picture>
   </a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=altajvirani.snapwright" target="_blank" rel="noopener noreferrer">
+  <a href="https://marketplace.visualstudio.com/items?itemName=altajvirani.snapwright">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/dark/card-published-vscode-store.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/readme/light/card-published-vscode-store.svg" />
